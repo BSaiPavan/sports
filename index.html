@@ -28,8 +28,8 @@
   /* ---------- hamburger menu + left sidebar (replaces the old inline nav-right buttons) ---------- */
   .hamburger-btn{background:transparent;border:1px solid rgba(245,243,236,.35);border-radius:3px;width:38px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0;}
   .hamburger-btn span{display:block;width:18px;height:2px;background:var(--chalk);border-radius:1px;}
-  .sidebar-backdrop{position:fixed;inset:0;background:rgba(11,37,69,.45);z-index:900;opacity:0;pointer-events:none;transition:opacity .35s ease,backdrop-filter .35s ease;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);}
-  .sidebar-backdrop.open{opacity:1;pointer-events:auto;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
+  .sidebar-backdrop{position:fixed;inset:0;background:rgba(11,37,69,.45);z-index:900;opacity:0;pointer-events:none;transition:opacity .18s ease;}
+  .sidebar-backdrop.open{opacity:1;pointer-events:auto;}
   .app-sidebar{position:fixed;top:0;left:0;bottom:0;width:260px;max-width:82vw;background:var(--court-navy);z-index:901;transform:translateX(-100%);transition:transform .2s ease;display:flex;flex-direction:column;box-shadow:2px 0 18px rgba(0,0,0,.25);}
   .app-sidebar.open{transform:translateX(0);}
   .app-sidebar-head{padding:20px 18px;border-bottom:1px solid rgba(245,243,236,.15);display:flex;align-items:center;justify-content:space-between;}
@@ -147,22 +147,6 @@
   .top-loader.active{opacity:1;}
 
   /* modal */
-
-  /* ---------- in-page dialogs (replace the browser's alert / confirm pop-ups) ---------- */
-  .dlg-overlay{position:fixed;inset:0;background:rgba(11,37,69,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;opacity:0;pointer-events:none;transition:opacity .22s ease;}
-  .dlg-overlay.open{opacity:1;pointer-events:auto;}
-  .dlg-box{background:#fff;width:100%;max-width:400px;border-radius:16px;padding:26px 24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.28);transform:translateY(14px) scale(.96);transition:transform .28s cubic-bezier(.22,.8,.26,1);text-align:center;}
-  .dlg-overlay.open .dlg-box{transform:none;}
-  .dlg-icon{width:54px;height:54px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:26px;background:#fff3ec;}
-  .dlg-icon.danger{background:#fdecea;}
-  .dlg-title{font-family:'Anton',sans-serif;font-size:21px;letter-spacing:.3px;margin:0 0 8px;}
-  .dlg-msg{font-size:14px;line-height:1.5;color:var(--graphite);margin:0 0 20px;white-space:pre-wrap;word-break:break-word;max-height:40vh;overflow:auto;}
-  .dlg-msg.pre{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--chalk);border:1px solid var(--line);border-radius:8px;padding:10px;}
-  .dlg-actions{display:flex;gap:10px;justify-content:center;}
-  .dlg-actions .btn{flex:1;max-width:170px;}
-  .btn-danger-solid{background:#c0392b;color:#fff;border:1px solid #c0392b;}
-  .btn-danger-solid:hover{background:#a93226;}
-  @media (prefers-reduced-motion:reduce){.dlg-overlay,.dlg-box{transition-duration:.01s !important;}}
   .modal-overlay{position:fixed;inset:0;background:rgba(11,37,69,.55);display:flex;align-items:center;justify-content:center;z-index:300;padding:20px;}
   .modal-overlay.hidden{display:none;}
   .modal-box{background:#fff;max-width:480px;width:100%;max-height:80vh;display:flex;flex-direction:column;border-radius:2px;overflow:hidden;}
@@ -253,34 +237,8 @@
   body{-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;}
   ::selection{background:rgba(255,90,31,.25);}
   /* closed side menu must not cast its shadow onto the page edge */
-  .app-sidebar{visibility:hidden;box-shadow:none;will-change:transform;transition:transform .4s cubic-bezier(.22,.8,.26,1),box-shadow .4s ease,visibility 0s linear .4s;}
-  .app-sidebar.open{visibility:visible;box-shadow:2px 0 22px rgba(0,0,0,.28);transition:transform .4s cubic-bezier(.22,.8,.26,1),box-shadow .4s ease,visibility 0s;}
-  /* menu items glide in one after another each time the menu opens */
-  @keyframes sbItemIn{from{opacity:0;transform:translateX(-16px);}to{opacity:1;transform:translateX(0);}}
-  .app-sidebar.open .sidebar-user,.app-sidebar.open .sidebar-nav .sidebar-link,.app-sidebar.open .sidebar-foot .sidebar-link{animation:sbItemIn .45s cubic-bezier(.22,.8,.26,1) both;animation-delay:calc(var(--i,0) * 55ms + 90ms);}
-  .app-sidebar .sidebar-user{--i:0;}
-  .sidebar-nav .sidebar-link:nth-child(1){--i:1;} .sidebar-nav .sidebar-link:nth-child(2){--i:2;} .sidebar-nav .sidebar-link:nth-child(3){--i:3;} .sidebar-nav .sidebar-link:nth-child(4){--i:4;} .sidebar-nav .sidebar-link:nth-child(5){--i:5;}
-  .sidebar-foot .sidebar-link{--i:6;}
-  /* same feel as the other buttons: soft hover, small press-down */
-  .sidebar-link{transition:background .18s ease,padding-left .18s ease,color .18s ease;}
-  .sidebar-link:hover{padding-left:24px;background:rgba(245,243,236,.1);}
-  .sidebar-link:active{background:rgba(245,243,236,.18);}
-  .sidebar-link .icon{transition:transform .18s ease;}
-  .sidebar-link:hover .icon{transform:scale(1.15);}
-  .hamburger-btn{transition:background .18s ease,transform .12s ease,border-color .18s ease;}
-  .hamburger-btn:hover{background:rgba(245,243,236,.1);border-color:rgba(245,243,236,.6);}
-  .hamburger-btn:active{transform:scale(.94);}
-  .sidebar-close-btn{transition:transform .2s ease,opacity .2s ease;opacity:.85;}
-  .sidebar-close-btn:hover{transform:rotate(90deg);opacity:1;}
-  .tab{transition:color .15s ease,border-color .15s ease;} .tab:hover{color:var(--graphite);}
-  .stat-tile{border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px;flex:1;min-width:130px;transition:box-shadow .18s,transform .18s;}
-  .stat-tile:hover{box-shadow:0 8px 20px rgba(11,37,69,.09);transform:translateY(-2px);}
-  .stat-tile .n{font-family:'Anton',sans-serif;font-size:30px;line-height:1.1;}
-  .stat-tile .l{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
-  .bar-track{height:10px;background:#eee8da;border-radius:99px;overflow:hidden;}
-  .bar-fill{height:100%;background:var(--ball-orange);border-radius:99px;transition:width .5s cubic-bezier(.22,.8,.26,1);}
-  .stats-row{cursor:pointer;} .stats-row:hover td{background:#fdfbf6;}
-  @media (prefers-reduced-motion:reduce){.app-sidebar,.sidebar-backdrop{transition-duration:.01s !important;} .app-sidebar.open .sidebar-link,.app-sidebar.open .sidebar-user{animation:none !important;}}
+  .app-sidebar{visibility:hidden;box-shadow:none;transition:transform .2s ease,visibility 0s linear .2s;}
+  .app-sidebar.open{visibility:visible;box-shadow:2px 0 18px rgba(0,0,0,.25);transition:transform .2s ease,visibility 0s;}
   /* keyboard focus is clearly visible everywhere */
   button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid rgba(255,90,31,.5);outline-offset:2px;}
   /* consistent rounding + feel */
@@ -459,18 +417,6 @@
   </div>
 </div>
 
-<div class="dlg-overlay" id="appDialog" role="dialog" aria-modal="true" aria-labelledby="appDialogTitle">
-  <div class="dlg-box">
-    <div class="dlg-icon" id="appDialogIcon">ℹ️</div>
-    <h3 class="dlg-title" id="appDialogTitle"></h3>
-    <p class="dlg-msg" id="appDialogMsg"></p>
-    <div class="dlg-actions">
-      <button class="btn btn-outline" id="appDialogCancel" style="border-color:var(--line);color:var(--graphite);">Cancel</button>
-      <button class="btn btn-orange" id="appDialogOk">OK</button>
-    </div>
-  </div>
-</div>
-
 <div class="modal-overlay hidden" id="inputPromptModal">
   <div class="modal-box" style="max-width:420px;">
     <div class="modal-head">
@@ -555,7 +501,6 @@
   </div>
   <div class="sidebar-nav">
     <a class="sidebar-link" id="navHomeBtn" href="#"><span class="icon">🏠</span> Home</a>
-    <a class="sidebar-link" id="navProfileBtn" href="#"><span class="icon">👤</span> My Profile</a>
     <a class="sidebar-link" id="navAdminBtn" href="#" style="display:none;"><span class="icon">🛠</span> Admin</a>
     <a class="sidebar-link" id="navArchivesBtn" href="#"><span class="icon">🗂</span> Archives <span class="soon-tag">Soon</span></a>
   </div>
@@ -699,10 +644,6 @@
         <div class="event-name">Group Events</div>
         <div class="mono" style="color:var(--muted);">House-vs-house team events &amp; rosters</div>
       </button>
-      <button class="card" id="goMvpBtn" style="text-align:left;cursor:pointer;border:1px solid var(--line);background:#fff;">
-        <div class="event-name">⭐ MVP Wall</div>
-        <div class="mono" style="color:var(--muted);">Player of the match from every sports match</div>
-      </button>
     </div>
   </div>
 
@@ -761,22 +702,6 @@
     <div class="card" id="resultsList" style="margin-top:12px;"></div>
   </div>
 
-  <!-- MY PROFILE -->
-  <div id="profileView" class="wrap hidden">
-    <div style="margin-bottom:16px;"><button class="btn btn-outline btn-small back-btn" data-back-to="sectionHomeView" style="border-color:var(--line);color:var(--graphite);">← Back</button></div>
-    <p class="hello" id="profileSeason">Season</p>
-    <h1 class="page-title">My Profile</h1>
-    <div id="profileBody"></div>
-  </div>
-
-  <!-- MVP WALL (sports only) -->
-  <div id="mvpView" class="wrap hidden">
-    <div style="margin-bottom:16px;"><button class="btn btn-outline btn-small back-btn" data-back-to="dashboardHomeView" style="border-color:var(--line);color:var(--graphite);">← Back</button></div>
-    <p class="hello">🏅 Sports</p>
-    <h1 class="page-title">⭐ MVP Wall</h1>
-    <div id="mvpBody"></div>
-  </div>
-
   <!-- ADMIN -->
   <div id="adminView" class="wrap hidden">
     <p class="hello">Admin panel</p>
@@ -789,7 +714,6 @@
       <div class="tab" data-tab="notice">Notice</div>
       <div class="tab" data-tab="results">Results</div>
       <div class="tab" data-tab="houses">Houses</div>
-      <div class="tab" data-tab="stats">Stats</div>
     </div>
 
     <!-- EVENTS TAB -->
@@ -1071,7 +995,7 @@
           </div>
 
           <div id="matchResultsSection" class="hidden">
-            <p class="mono" style="font-size:11px;color:var(--muted);margin:0 0 14px;">Pick the two houses, then pick the winner. A published group result must have a decided winner — that's what earns the house its championship point. For set-based sports (badminton, volleyball, table tennis…) add a score row per set/half/quarter. For football/handball, enter each match's 1st Half and 2nd Half score directly — Match 2 &amp; 3 also let you add a penalty shootout score if that match was drawn. For basketball, enter each match's four quarter scores (add overtime if it went to OT) and the match's MVP. For cricket, pick who won the toss and what they chose, then fill each house's batting and bowling tables (like a live scorecard) and the player of the match — Orange Cap and Purple Cap are calculated automatically across the whole tournament. For cultural group events, there's just one Score box for House A/B — fill it in if there's a numeric score, or skip straight to picking the winner. A "+ Add tiebreaker round" option appears if you need to break a tie.</p>
+            <p class="mono" style="font-size:11px;color:var(--muted);margin:0 0 14px;">Pick the two houses, then pick the winner. A published group result must have a decided winner — that's what earns the house its championship point. For set-based sports (badminton, volleyball, table tennis…) add a score row per set/half/quarter. For football/handball, enter each match's 1st Half and 2nd Half score directly — Match 2 &amp; 3 also let you add a penalty shootout score if that match was drawn. For basketball, enter each match's four quarter scores (add overtime if it went to OT) and the match's MVP. For cultural group events, there's just one Score box for House A/B — fill it in if there's a numeric score, or skip straight to picking the winner. A "+ Add tiebreaker round" option appears if you need to break a tie.</p>
             <div class="inline-form" style="margin:0 0 14px;">
               <div class="field" style="flex:1;"><label>House A</label>
                 <select id="matchTeamASelect" style="width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--chalk);font-family:'Inter',sans-serif;font-size:13.5px;border-radius:2px;"><option value="">Select house…</option></select>
@@ -1116,16 +1040,6 @@
     </div>
 
     <!-- HOUSES TAB -->
-    <!-- STATS TAB -->
-    <div class="admin-tab hidden" id="tab-stats">
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;">
-        <select id="statsSeasonSelect" style="padding:10px 12px;border:1px solid var(--line);background:var(--chalk);font-family:'Inter',sans-serif;font-size:13.5px;border-radius:6px;"></select>
-        <input id="statsSearch" placeholder="Search event…" style="padding:10px 12px;border:1px solid var(--line);background:var(--chalk);font-family:'Inter',sans-serif;font-size:13.5px;border-radius:6px;flex:1;min-width:160px;">
-        <button class="btn btn-outline btn-small" id="statsRefreshBtn" style="border-color:var(--line);color:var(--graphite);">↻ Refresh</button>
-      </div>
-      <div id="statsBody"><div class="mono" style="color:var(--muted);font-size:12.5px;">Open this tab to load stats.</div></div>
-    </div>
-
     <div class="admin-tab hidden" id="tab-houses">
       <div class="card mono" style="padding:16px 22px;margin-bottom:20px;font-size:12px;color:var(--muted);" id="houseSettingsSeasonLabel"></div>
 
@@ -1203,8 +1117,7 @@
     'adminSetAdmin', 'adminResetPassword', 'adminEditEvent', 'adminEditNotice',
     'adminDeleteEvent', 'adminDeleteNotice', 'adminRemoveRegistration', 'adminAddRegistration',
     'adminBulkAddRegistrations', 'adminBulkRemoveRegistrations',
-    'adminDeleteEventPhoto', 'adminListEventPhotos', 'adminListNoticePhotos', 'adminListEventsWithStatus',
-    'getMyProfile', 'getMvpWall', 'adminGetStats'
+    'adminDeleteEventPhoto', 'adminListEventPhotos', 'adminListNoticePhotos', 'adminListEventsWithStatus'
   ]);
 
   function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
@@ -1335,7 +1248,7 @@
   }
 
   function showView(id) {
-    ['landingView','loginView','forceChangeView','sectionHomeView','dashboardHomeView','groupEventsView','housePointsView','dashboardView','resultsView','profileView','mvpView','adminView'].forEach(v => {
+    ['landingView','loginView','forceChangeView','sectionHomeView','dashboardHomeView','groupEventsView','housePointsView','dashboardView','resultsView','adminView'].forEach(v => {
       document.getElementById(v).classList.toggle('hidden', v !== id);
     });
   }
@@ -1344,53 +1257,6 @@
     el.textContent = text;
     el.className = 'msg ' + (ok ? 'ok' : 'err');
   }
-
-  // ---------- IN-PAGE DIALOGS (replace alert()/confirm()) ----------
-  // showAlert(msg, {title, icon, pre})  -> Promise<void>
-  // showConfirm(msg, {title, okLabel, cancelLabel, danger}) -> Promise<boolean>
-  // Destructive wording (delete / remove / reset) automatically gets a red button.
-  let dlgResolve = null;
-  function dlgOpen({ title, msg, icon, okLabel, cancelLabel, danger, pre, confirmMode }) {
-    const ov = document.getElementById('appDialog');
-    document.getElementById('appDialogTitle').textContent = title;
-    const m = document.getElementById('appDialogMsg');
-    m.textContent = msg;
-    m.classList.toggle('pre', !!pre);
-    const ic = document.getElementById('appDialogIcon');
-    ic.textContent = icon; ic.classList.toggle('danger', !!danger);
-    const ok = document.getElementById('appDialogOk'), cancel = document.getElementById('appDialogCancel');
-    ok.textContent = okLabel;
-    ok.className = 'btn ' + (danger ? 'btn-danger-solid' : 'btn-orange');
-    cancel.textContent = cancelLabel;
-    cancel.style.display = confirmMode ? '' : 'none';
-    ov.classList.add('open');
-    setTimeout(() => (confirmMode && danger ? cancel : ok).focus(), 40);
-    return new Promise(res => { dlgResolve = res; });
-  }
-  function dlgClose(value) {
-    document.getElementById('appDialog').classList.remove('open');
-    const r = dlgResolve; dlgResolve = null;
-    if (r) r(value);
-  }
-  function showAlert(msg, opts) {
-    opts = opts || {};
-    return dlgOpen({ title: opts.title || 'Notice', msg: String(msg), icon: opts.icon || 'ℹ️', okLabel: opts.okLabel || 'Got it', pre: opts.pre, confirmMode: false }).then(() => undefined);
-  }
-  function showConfirm(msg, opts) {
-    opts = opts || {};
-    const danger = opts.danger !== undefined ? opts.danger : /delete|remove|reset|unregister/i.test(String(msg));
-    return dlgOpen({
-      title: opts.title || (danger ? 'Are you sure?' : 'Please confirm'), msg: String(msg), icon: opts.icon || (danger ? '⚠️' : '❓'),
-      okLabel: opts.okLabel || (danger ? 'Yes, continue' : 'Continue'), cancelLabel: opts.cancelLabel || 'Cancel', danger, confirmMode: true
-    });
-  }
-  document.getElementById('appDialogOk').addEventListener('click', () => dlgClose(true));
-  document.getElementById('appDialogCancel').addEventListener('click', () => dlgClose(false));
-  document.getElementById('appDialog').addEventListener('click', (e) => { if (e.target.id === 'appDialog') dlgClose(document.getElementById('appDialogCancel').style.display === 'none'); });
-  document.addEventListener('keydown', (e) => {
-    if (!dlgResolve) return;
-    if (e.key === 'Escape') { e.preventDefault(); dlgClose(document.getElementById('appDialogCancel').style.display === 'none'); }
-  });
 
   // ---------- CUSTOM INPUT PROMPT (replaces window.prompt for a nicer UI) ----------
   // Returns a Promise<string|null> — resolves with the trimmed value, or null if
@@ -1523,7 +1389,7 @@
 
   document.getElementById('navArchivesBtn').addEventListener('click', (e) => {
     e.preventDefault();
-    showAlert('Archives is on its way. Past seasons, records and photo albums will live here soon — check back later.', { title: 'Archives — coming soon', icon: '🗂' });
+    alert('Archives is coming soon.');
   });
 
   document.getElementById('navLogoutBtn').addEventListener('click', (e) => {
@@ -1562,218 +1428,6 @@
     showView('landingView');
   });
 
-  // ---------- MY PROFILE ----------
-  document.getElementById('navProfileBtn').addEventListener('click', (e) => {
-    e.preventDefault(); closeSidebar(); openProfile();
-  });
-  async function openProfile() {
-    showView('profileView');
-    const body = document.getElementById('profileBody');
-    body.innerHTML = skeletonRows(3);
-    try {
-      const d = await api('getMyProfile', {});
-      document.getElementById('profileSeason').textContent = 'Season ' + d.season;
-      const p = d.profile;
-      const initials = String(p.name || '?').split(/\s+/).map(s => s[0]).slice(0, 2).join('').toUpperCase();
-      const when = (iso) => { const t = new Date(iso); return isNaN(t) ? '' : t.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); };
-      const tile = (n, l) => `<div class="stat-tile"><div class="n">${n}</div><div class="l">${l}</div></div>`;
-      const mc = d.medalCounts;
-      const sec = (title, inner) => `<div class="card" style="padding:18px 20px;margin-top:16px;"><div class="mono" style="font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">${title}</div>${inner}</div>`;
-      const empty = (t) => `<div class="mono" style="font-size:12.5px;color:var(--muted);">${t}</div>`;
-      const regRows = d.registrations.slice().sort((a, b) => String(b.competitionDate).localeCompare(String(a.competitionDate))).map(r => {
-        const status = r.resultsPublished ? 'Result out' : (r.completed ? 'Completed' : 'Upcoming');
-        return `<div class="event-row" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;">
-          <div><div class="event-name" style="font-size:14px;">${escapeHtml(r.name)}</div><div class="mono" style="font-size:11px;color:var(--muted);">${r.section === 'CULTURAL' ? '🎭 Cultural' : '🏅 Sports'}${r.competitionDate && when(r.competitionDate) ? ' · ' + when(r.competitionDate) : ''}${r.house ? ' · ' + escapeHtml(r.house) : ''}</div></div>
-          <span class="pill" style="background:${r.resultsPublished ? '#eef7f1' : 'rgba(0,0,0,.06)'};font-size:10.5px;">${status}</span></div>`;
-      }).join('');
-      const medalRows = d.medals.map(m => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap;">
-          <span style="font-size:20px;">${MEDAL[m.place] || m.place}</span>
-          <div style="flex:1;min-width:140px;"><div style="font-weight:600;font-size:13.5px;">${escapeHtml(m.eventName)}</div><div class="mono" style="font-size:10.5px;color:var(--muted);">${escapeHtml(m.season)}</div></div>
-          ${m.value ? `<span class="mono" style="font-size:11px;font-weight:700;background:#eef7f1;border:1px solid var(--net-mint);border-radius:4px;padding:2px 7px;">${formatMeasurement(m)}</span>` : ''}</div>`).join('');
-      const perfRows = d.performances.map(x => {
-        const right = x.type === 'GROUP'
-          ? `<span class="pill" style="font-size:10.5px;background:${x.outcome === 'Won' ? '#eef7f1' : 'rgba(0,0,0,.06)'};">${x.outcome}${x.vs ? ' vs ' + escapeHtml(x.vs) : ''}</span>`
-          : `<span style="font-size:18px;">${MEDAL[x.place] || x.place}</span>`;
-        return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap;">
-          <div><div style="font-weight:600;font-size:13.5px;">${escapeHtml(x.eventName)}</div><div class="mono" style="font-size:10.5px;color:var(--muted);">${escapeHtml(x.season)} · ${x.section === 'CULTURAL' ? 'Cultural' : 'Sports'}${x.type === 'GROUP' ? ' · Team event' : ''}</div></div>${right}</div>`;
-      }).join('');
-      const mvpRows = d.mvpAwards.map(m => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);"><span style="font-size:18px;">⭐</span><div style="font-weight:600;font-size:13.5px;">${escapeHtml(m.eventName)} <span class="mono" style="font-size:10.5px;color:var(--muted);">· Match ${m.matchNo}</span></div></div>`).join('');
-      body.innerHTML = `
-        <div class="card" style="padding:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-          <div style="width:64px;height:64px;border-radius:50%;background:var(--court-navy);color:var(--chalk);display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;font-size:24px;flex-shrink:0;">${escapeHtml(initials)}</div>
-          <div style="flex:1;min-width:180px;">
-            <div style="font-family:'Anton',sans-serif;font-size:24px;">${escapeHtml(p.name)}</div>
-            <div class="mono" style="font-size:12px;color:var(--muted);margin-top:2px;">${escapeHtml(p.regNo)}${p.classCourse ? ' · ' + escapeHtml(p.classCourse) : ''}${p.email ? ' · ' + escapeHtml(p.email) : ''}</div>
-          </div>
-          <span class="pill" style="background:${p.house ? '#fff7e8' : 'rgba(0,0,0,.06)'};border:1px solid ${p.house ? '#e8c468' : 'transparent'};font-weight:700;">${p.house ? '🏠 ' + escapeHtml(p.house) + ' House' : 'No house yet'}</span>
-        </div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
-          ${tile(d.registrations.length, 'Registrations')}
-          ${tile('🥇' + mc.gold + ' 🥈' + mc.silver + ' 🥉' + mc.bronze, 'Medals')}
-          ${tile(d.points, 'Individual points')}
-          ${p.house ? tile(d.houseWins, escapeHtml(p.house) + ' house points') : ''}
-          ${tile(d.groupWins + '/' + d.groupPlayed, 'Team events won')}
-        </div>
-        <div class="mono" style="font-size:10.5px;color:var(--muted);margin-top:8px;">Individual points: 5 / 3 / 1 for 1st / 2nd / 3rd in Track &amp; Field and Cultural individual events (this season), same as the Results leaderboard. House points are the group events your house has won this season.</div>
-        ${sec('My registrations', regRows || empty('You haven’t registered for any event yet.'))}
-        ${sec('Medals', medalRows || empty('No medals yet — your first podium finish will show up here.'))}
-        ${d.mvpAwards.length ? sec('⭐ Player of the match awards', mvpRows) : ''}
-        ${sec('Past performances', perfRows || empty('Published results you took part in will appear here.'))}`;
-    } catch (err) {
-      body.innerHTML = `<div class="card" style="padding:18px;color:#b7401b;">${escapeHtml(err.message)}</div>`;
-    }
-  }
-
-  // ---------- MVP WALL (sports) ----------
-  document.getElementById('goMvpBtn').addEventListener('click', openMvpWall);
-  async function openMvpWall() {
-    showView('mvpView');
-    const body = document.getElementById('mvpBody');
-    body.innerHTML = skeletonRows(3);
-    try {
-      const d = await api('getMvpWall', {});
-      if (!d.mvps.length) {
-        body.innerHTML = `<div class="card" style="padding:20px;"><div class="mono" style="color:var(--muted);font-size:12.5px;">No player-of-the-match awards yet. They appear here as soon as a sports match result is published with its best player.</div></div>`;
-        return;
-      }
-      const sports = Array.from(new Set(d.mvps.map(m => m.eventName))).sort();
-      const houses = Array.from(new Set(d.mvps.map(m => m.house).filter(Boolean))).sort();
-      const SEL = "padding:10px 12px;border:1px solid var(--line);background:var(--chalk);font-family:'Inter',sans-serif;font-size:13.5px;border-radius:6px;";
-      const medalFor = (i) => ['🥇', '🥈', '🥉'][i] || (i + 1);
-      body.innerHTML = `
-        <div class="card" style="padding:18px 20px;">
-          <div class="mono" style="font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Most awards</div>
-          ${d.leaders.slice(0, 5).map((l, i) => `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;${i ? 'border-top:1px solid var(--line);' : ''}">
-            <span style="width:26px;text-align:center;font-size:${i < 3 ? 20 : 13}px;">${medalFor(i)}</span>
-            <div style="flex:1;min-width:0;"><div style="font-weight:${i === 0 ? 700 : 600};font-size:14px;">${escapeHtml(l.player)}</div><div class="mono" style="font-size:10.5px;color:var(--muted);">${escapeHtml(l.house || '')}${l.house ? ' · ' : ''}${l.sports.map(escapeHtml).join(', ')}</div></div>
-            <div style="font-family:'Anton',sans-serif;font-size:22px;">${l.awards}<span class="mono" style="font-size:10px;color:var(--muted);margin-left:3px;">⭐</span></div></div>`).join('')}
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px;">
-          <select id="mvpSportFilter" style="${SEL}"><option value="">All sports</option>${sports.map(s => `<option>${escapeHtml(s)}</option>`).join('')}</select>
-          <select id="mvpHouseFilter" style="${SEL}"><option value="">All houses</option>${houses.map(s => `<option>${escapeHtml(s)}</option>`).join('')}</select>
-        </div>
-        <div id="mvpGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px;"></div>`;
-      const paint = () => {
-        const sp = document.getElementById('mvpSportFilter').value, ho = document.getElementById('mvpHouseFilter').value;
-        const shown = d.mvps.filter(m => (!sp || m.eventName === sp) && (!ho || m.house === ho));
-        document.getElementById('mvpGrid').innerHTML = shown.map(m => `
-          <div class="stat-tile" style="min-width:0;">
-            <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:22px;">⭐</span><div style="font-weight:700;font-size:15px;">${escapeHtml(m.player)}</div></div>
-            <div class="mono" style="font-size:11px;color:var(--muted);margin-top:6px;">${escapeHtml(m.eventName)} · Match ${m.matchNo}</div>
-            ${m.house ? `<div class="mono" style="font-size:11px;margin-top:4px;">🏠 ${escapeHtml(m.house)}</div>` : ''}
-            ${(m.teamA || m.teamB) ? `<div class="mono" style="font-size:10.5px;color:var(--muted);margin-top:6px;">${escapeHtml(m.teamA)} vs ${escapeHtml(m.teamB)}${m.winner ? ' · 🏆 ' + escapeHtml(m.winner) : ''}</div>` : ''}
-          </div>`).join('') || '<div class="mono" style="color:var(--muted);font-size:12.5px;">Nothing matches that filter.</div>';
-      };
-      document.getElementById('mvpSportFilter').addEventListener('change', paint);
-      document.getElementById('mvpHouseFilter').addEventListener('change', paint);
-      paint();
-    } catch (err) {
-      body.innerHTML = `<div class="card" style="padding:18px;color:#b7401b;">${escapeHtml(err.message)}</div>`;
-    }
-  }
-
-  // ---------- ADMIN: STATS TAB ----------
-  let statsData = null;
-  document.getElementById('statsRefreshBtn').addEventListener('click', () => loadStatsTab());
-  document.getElementById('statsSeasonSelect').addEventListener('change', () => loadStatsTab(document.getElementById('statsSeasonSelect').value));
-  document.getElementById('statsSearch').addEventListener('input', () => { if (statsData) paintStats(); });
-  async function loadStatsTab(season) {
-    const body = document.getElementById('statsBody');
-    body.innerHTML = skeletonRows(3);
-    try {
-      statsData = await api('adminGetStats', season ? { season } : {});
-      const sel = document.getElementById('statsSeasonSelect');
-      sel.innerHTML = statsData.seasons.map(s => `<option ${s === statsData.season ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('');
-      paintStats();
-    } catch (err) {
-      body.innerHTML = `<div class="card" style="padding:18px;color:#b7401b;">${escapeHtml(err.message)}</div>`;
-    }
-  }
-  function paintStats() {
-    const d = statsData, body = document.getElementById('statsBody');
-    const q = document.getElementById('statsSearch').value.trim().toLowerCase();
-    const tile = (n, l) => `<div class="stat-tile"><div class="n">${n}</div><div class="l">${l}</div></div>`;
-    const t = d.totals;
-    const pct = t.totalStudents ? Math.round(t.uniqueStudents * 100 / t.totalStudents) : 0;
-    const maxEv = Math.max(1, ...d.events.map(e => e.participants));
-    const houseTotals = {};
-    d.events.forEach(e => Object.keys(e.byHouse).forEach(h => { houseTotals[h] = (houseTotals[h] || 0) + e.byHouse[h]; }));
-    const hKeys = Object.keys(houseTotals).sort((a, b) => houseTotals[b] - houseTotals[a]);
-    const maxH = Math.max(1, ...hKeys.map(h => houseTotals[h]));
-    const top = d.events.slice().sort((a, b) => b.participants - a.participants).filter(e => e.participants).slice(0, 5);
-    const shown = d.events.filter(e => !q || e.name.toLowerCase().includes(q))
-      .sort((a, b) => b.participants - a.participants || a.name.localeCompare(b.name));
-    const status = e => e.resultsPublished ? 'Result out' : e.completed ? 'Completed' : e.active ? 'Open' : 'Closed';
-    body.innerHTML = `
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        ${tile(t.events, 'Events')}${tile(t.registrations, 'Total registrations')}
-        ${tile(t.uniqueStudents + (t.totalStudents ? ' <span style="font-size:15px;color:var(--muted);">/ ' + t.totalStudents + '</span>' : ''), 'Students taking part' + (t.totalStudents ? ' (' + pct + '%)' : ''))}
-        ${tile(t.completed + ' / ' + t.published, 'Completed / results out')}
-      </div>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;">
-        <div class="card" style="padding:18px 20px;flex:1;min-width:260px;">
-          <div class="mono" style="font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Participation by house</div>
-          ${hKeys.map(h => `<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span style="font-weight:600;">${escapeHtml(h)}</span><span class="mono">${houseTotals[h]} entries${d.houseUnique[h] ? ' · ' + d.houseUnique[h] + ' students' : ''}</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round(houseTotals[h] * 100 / maxH)}%"></div></div></div>`).join('') || '<div class="mono" style="font-size:12.5px;color:var(--muted);">No registrations yet.</div>'}
-        </div>
-        <div class="card" style="padding:18px 20px;flex:1;min-width:260px;">
-          <div class="mono" style="font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">Most popular events</div>
-          ${top.map((e, i) => `<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span style="font-weight:600;">${i + 1}. ${escapeHtml(e.name)}</span><span class="mono">${e.participants}</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round(e.participants * 100 / maxEv)}%;background:var(--court-navy);"></div></div></div>`).join('') || '<div class="mono" style="font-size:12.5px;color:var(--muted);">No registrations yet.</div>'}
-        </div>
-      </div>
-      <div class="card" style="padding:0;margin-top:16px;overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;min-width:560px;">
-          <tr style="text-align:left;">
-            <th style="padding:12px 14px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;">Event</th>
-            <th style="padding:12px 8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);text-transform:uppercase;">Type</th>
-            <th style="padding:12px 8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);text-transform:uppercase;">Status</th>
-            <th style="padding:12px 8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);text-transform:uppercase;">By house</th>
-            <th style="padding:12px 14px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);text-transform:uppercase;text-align:right;">Participants</th></tr>
-          ${shown.map(e => `<tr class="stats-row" data-event-id="${escapeHtml(e.eventId)}" style="border-top:1px solid var(--line);">
-            <td style="padding:12px 14px;font-weight:600;font-size:13.5px;">${escapeHtml(e.name)}<div class="mono" style="font-size:10.5px;color:var(--muted);font-weight:400;">${e.section === 'CULTURAL' ? '🎭 Cultural' : '🏅 Sports'}</div></td>
-            <td style="padding:12px 8px;"><span class="pill cat-${String(e.category).toLowerCase()}" style="font-size:10.5px;">${escapeHtml(String(e.category || '').charAt(0) + String(e.category || '').slice(1).toLowerCase())}</span></td>
-            <td style="padding:12px 8px;font-size:12px;">${status(e)}</td>
-            <td style="padding:12px 8px;font-size:11.5px;color:var(--muted);">${Object.keys(e.byHouse).map(h => escapeHtml(h) + ' ' + e.byHouse[h]).join(' · ') || '—'}</td>
-            <td style="padding:12px 14px;text-align:right;font-family:'Anton',sans-serif;font-size:18px;">${e.participants}</td></tr>`).join('') || '<tr><td colspan="5" style="padding:16px;color:var(--muted);font-size:12.5px;">No events found.</td></tr>'}
-        </table>
-      </div>
-      <div class="mono" style="font-size:10.5px;color:var(--muted);margin-top:8px;">Click an event to see exactly who is registered.</div>
-      <div id="statsDetail"></div>`;
-    body.querySelectorAll('.stats-row').forEach(row => row.addEventListener('click', () => openStatsDetail(row.dataset.eventId)));
-  }
-  async function openStatsDetail(eventId) {
-    const box = document.getElementById('statsDetail');
-    const ev = statsData.events.find(e => String(e.eventId) === String(eventId));
-    box.innerHTML = '<div class="card" style="padding:16px;margin-top:16px;"><span class="mono" style="color:var(--muted);">Loading…</span></div>';
-    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    try {
-      const data = await api('adminListRegistrations', { eventId });
-      const regs = data.registrations || [];
-      box.innerHTML = `<div class="card" style="padding:18px 20px;margin-top:16px;">
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
-          <div><div class="event-name">${escapeHtml(ev ? ev.name : 'Event')}</div><div class="mono" style="font-size:11px;color:var(--muted);">${regs.length} participant${regs.length === 1 ? '' : 's'}</div></div>
-          <button class="btn btn-outline btn-small" id="statsCsvBtn" style="border-color:var(--line);color:var(--graphite);">⬇ Download CSV</button>
-        </div>
-        ${regs.length ? `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;min-width:420px;font-size:13px;">
-          <tr style="text-align:left;" class="mono"><th style="padding:6px 4px;font-size:10.5px;color:var(--muted);">#</th><th style="padding:6px 4px;font-size:10.5px;color:var(--muted);">NAME</th><th style="padding:6px 4px;font-size:10.5px;color:var(--muted);">REG NO</th><th style="padding:6px 4px;font-size:10.5px;color:var(--muted);">HOUSE / TEAM</th></tr>
-          ${regs.map((r, i) => `<tr style="border-top:1px solid var(--line);"><td style="padding:7px 4px;color:var(--muted);">${i + 1}</td><td style="padding:7px 4px;font-weight:600;">${escapeHtml(r.name)}</td><td style="padding:7px 4px;" class="mono">${escapeHtml(r.regNo)}</td><td style="padding:7px 4px;">${escapeHtml(r.groupLabel || '—')}</td></tr>`).join('')}</table></div>` : '<div class="mono" style="color:var(--muted);font-size:12.5px;">Nobody registered yet.</div>'}
-      </div>`;
-      const csvBtn = document.getElementById('statsCsvBtn');
-      if (csvBtn) csvBtn.addEventListener('click', () => {
-        const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-        const csv = ['Name,Reg No,House/Team'].concat(regs.map(r => [q(r.name), q(r.regNo), q(r.groupLabel)].join(','))).join('\n');
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-        a.download = (ev ? ev.name : 'event').replace(/[^a-z0-9]+/gi, '_') + '_participants.csv';
-        a.click();
-      });
-    } catch (err) {
-      box.innerHTML = `<div class="card" style="padding:16px;margin-top:16px;color:#b7401b;">${escapeHtml(err.message)}</div>`;
-    }
-  }
-
-  // ---------- Match columns: MVP boxes for football / handball / set sports ----------
-  // (cricket and basketball already have their own)
-
   // ---------- DASHBOARD ----------
   async function enterDashboard() {
     document.getElementById('navMenuBtn').classList.remove('hidden');
@@ -1793,7 +1447,6 @@
     const seasonSuffix = currentSeasonCache ? ' ' + currentSeasonCache : '';
     const label = section === 'CULTURAL' ? '🎭 Cultural' + seasonSuffix : '🏅 Sports' + seasonSuffix;
     document.getElementById('dashHomeSection').textContent = label;
-    document.getElementById('goMvpBtn').classList.toggle('hidden', section === 'CULTURAL'); // MVP Wall is sports-only
     syncSwitchSectionButtons();
     renderCategoryFilterBar();
     showView('dashboardHomeView');
@@ -2238,7 +1891,7 @@
           const action = btn.dataset.action === 'register' ? 'registerEvent' : 'unregisterEvent';
           const payload = { eventId: btn.dataset.id };
           if (action === 'unregisterEvent' && btn.dataset.category === 'DOUBLES') {
-            if (!(await showConfirm('This will unregister both you and your partner from this doubles event. Continue?'))) return;
+            if (!confirm('This will unregister both you and your partner from this doubles event. Continue?')) return;
           }
           if (action === 'registerEvent' && btn.dataset.category === 'GROUP') {
             const groupLabel = await showInputPrompt({
@@ -2438,6 +2091,30 @@
   const groupPanelStateRef = { state: {}, render: () => {} };
 
   // ---------- HOUSE POINTS ----------
+  // Individual champions (students, not houses): one block each for
+  // Athletic (Track & Field) and Cultural (individual events), with the
+  // student's house, total points and every event + place behind them.
+  const CHAMP_MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
+  function individualChampionBlock(title, champs, runners) {
+    if (!champs.length && !runners.length) return '';
+    const person = (x, role, bg, fg) => `
+      <div style="flex:1;min-width:230px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;">
+        <div class="pill" style="background:${bg};color:${fg};font-size:12px;padding:6px 12px;display:inline-block;">${role === 'c' ? '🏆' : '🥈'} ${role === 'c' ? title + ' Champion' : 'Runner-up'}</div>
+        <div style="font-family:'Anton',sans-serif;font-size:19px;margin-top:8px;">${escapeHtml(x.name)}</div>
+        <div class="mono" style="font-size:11px;color:var(--muted);margin-bottom:8px;">${x.house ? escapeHtml(x.house) + ' · ' : ''}${x.regNo ? escapeHtml(x.regNo) + ' · ' : ''}<strong style="color:var(--graphite);">${x.points} pts</strong></div>
+        ${x.events.map(ev => `<div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:2px 0;"><span>${CHAMP_MEDAL[ev.place] || ev.place} ${escapeHtml(ev.name)}</span><span class="mono">${ev.points} pts</span></div>`).join('')}
+      </div>`;
+    return `<div class="mono" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:2px 0 8px;">${title} — individual champions</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+        ${champs.map(x => person(x, 'c', '#fff2cf', '#8a6a12')).join('')}
+        ${runners.map(x => person(x, 'r', '#eef0f4', 'var(--court-navy)')).join('')}
+      </div>`;
+  }
+  function individualChampionsHtml(data) {
+    return individualChampionBlock('Athletic', data.athleticChampions || [], data.athleticRunnersUp || [])
+         + individualChampionBlock('Cultural', data.culturalChampions || [], data.culturalRunnersUp || []);
+  }
+
   async function loadHouseStandings() {
     const card = document.getElementById('houseStandingsCard');
     const banner = document.getElementById('houseChampionBanner');
@@ -2452,16 +2129,12 @@
       progress.innerHTML = `🏅 Sports group events: <strong>${data.sportsCompleted}${data.sportsTotal ? ' / ' + data.sportsTotal : ''}</strong> completed &nbsp;·&nbsp; 🎭 Cultural group events: <strong>${data.culturalCompleted}${data.culturalTotal ? ' / ' + data.culturalTotal : ''}</strong> completed`;
 
       const sportsBanner = document.getElementById('sportsChampionBanner');
-      if (data.trackFieldComplete && (data.sportsChampions.length || data.sportsRunnersUp.length)) {
+      const champsHtml = individualChampionsHtml(data);
+      if (champsHtml) {
         sportsBanner.classList.remove('hidden');
         sportsBanner.style.background = '#eef4ff';
         sportsBanner.style.borderColor = '#8fb4ea';
-        sportsBanner.innerHTML = `
-          <div class="mono" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:8px;">Track &amp; Field complete — Sports section decided</div>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            ${data.sportsChampions.length ? `<div class="pill" style="background:#fff2cf;color:#8a6a12;font-size:13px;padding:8px 14px;">🏆 Sports Champion${data.sportsChampions.length > 1 ? 's' : ''} — ${data.sportsChampions.map(escapeHtml).join(' & ')}</div>` : ''}
-            ${data.sportsRunnersUp.length ? `<div class="pill" style="background:#eef0f4;color:var(--court-navy);font-size:13px;padding:8px 14px;">🥈 Runner${data.sportsRunnersUp.length > 1 ? 's' : ''}-up — ${data.sportsRunnersUp.map(escapeHtml).join(' & ')}</div>` : ''}
-          </div>`;
+        sportsBanner.innerHTML = champsHtml;
       } else {
         sportsBanner.classList.add('hidden');
       }
@@ -2491,15 +2164,13 @@
       card.innerHTML = `<div style="display:flex;gap:16px;flex-wrap:wrap;">
         ${data.standings.map(s => {
           const isLeading = topScore > 0 && s.totalPoints === topScore;
-          const isSportsChamp = data.trackFieldComplete && data.sportsChampions.includes(s.name);
-          const isSportsRunnerUp = data.trackFieldComplete && !isSportsChamp && data.sportsRunnersUp.includes(s.name);
           const sportsWon = (s.wonEvents && s.wonEvents.sports) || [];
           const culturalWon = (s.wonEvents && s.wonEvents.cultural) || [];
           const wonEventBtns = (list, section) => list.map(ev => `
             <button class="btn btn-outline btn-small house-won-event-btn" data-section="${section}" data-event-id="${escapeHtml(ev.eventId)}" style="border-color:var(--line);color:var(--graphite);width:100%;text-align:left;margin-bottom:6px;">${escapeHtml(ev.name)}</button>`).join('');
           return `<div style="flex:1;min-width:190px;border:1px solid ${isLeading ? '#e8c468' : 'var(--line)'};border-radius:4px;padding:18px 16px;${isLeading ? 'background:#fff9ec;' : 'background:#fff;'}">
             ${isLeading ? '<div class="mono" style="font-size:10px;letter-spacing:.06em;color:#a9660a;margin-bottom:4px;">🏆 LEADING</div>' : ''}
-            <div style="font-family:'Anton',sans-serif;font-size:20px;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">${escapeHtml(s.name)}${isSportsChamp ? '<span class="pill" style="font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;background:#fff2cf;color:#8a6a12;">🏆 Sports Champion</span>' : ''}${isSportsRunnerUp ? '<span class="pill" style="font-family:\'IBM Plex Mono\',monospace;font-size:9.5px;background:#eef0f4;color:var(--court-navy);">🥈 Sports Runner-up</span>' : ''}</div>
+            <div style="font-family:'Anton',sans-serif;font-size:20px;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">${escapeHtml(s.name)}</div>
             <div style="display:flex;gap:18px;">
               <div style="flex:1;">
                 <button class="btn btn-outline btn-small house-won-toggle-btn" data-house="${escapeHtml(s.name)}" data-section="sports" style="border-color:var(--line);color:var(--graphite);width:100%;padding:8px 6px;${sportsWon.length ? '' : 'opacity:.55;cursor:default;'}">
@@ -2554,137 +2225,10 @@
     const unit = UNIT_LABEL[p.unit] || p.unit || '';
     return escapeHtml(p.value) + (unit ? ' ' + escapeHtml(unit) : '');
   }
-  // ---------- CRICKET scorecard (student view) ----------
-  let ckTabSeq = 0;
-  window.ckTab = function (id, idx) {
-    document.querySelectorAll('[data-ck-pane="' + id + '"]').forEach(p => { p.style.display = p.dataset.idx === String(idx) ? 'block' : 'none'; });
-    document.querySelectorAll('[data-ck-tab="' + id + '"]').forEach(b => {
-      const on = b.dataset.idx === String(idx);
-      b.style.borderBottom = on ? '2px solid #111' : '2px solid transparent';
-      b.style.color = on ? '#111' : 'var(--muted)';
-    });
-  };
-  window.ckMatch = function (gid, n) {
-    document.querySelectorAll('[data-ck-match="' + gid + '"]').forEach(p => { p.style.display = p.dataset.n === String(n) ? 'block' : 'none'; });
-    document.querySelectorAll('[data-ck-mpill="' + gid + '"]').forEach(b => {
-      const on = b.dataset.n === String(n);
-      b.style.background = on ? '#111' : '#fff'; b.style.color = on ? '#fff' : '#111';
-    });
-  };
-  const CK_WICKETS = 10; // wickets in a full side, used for "won by N wickets"
-  function ckTotalsS(t) {
-    t = t || {};
-    let runs = Number(t.extras) || 0, wk = 0;
-    (t.batting || []).forEach(b => {
-      runs += Number(b.runs) || 0;
-      const h = String(b.howOut || '').trim().toLowerCase();
-      if (h && h !== 'not out' && h !== 'did not bat' && h !== 'dnb' && !h.startsWith('retired')) wk++;
-    });
-    const started = (t.batting || []).some(b => String(b.howOut || '').trim().toLowerCase() !== 'did not bat');
-    return { runs, wk, overs: t.overs || '', started };
-  }
-  // Decides one match from its two innings: runs margin if the side batting
-  // first defended, wickets margin if the chasing side got there.
-  function ckMatchResult(m, nm) {
-    const i1 = (m.innings || [])[0], i2 = (m.innings || [])[1];
-    if (!i1 || !i2) return { text: '', win: null };
-    const t1 = ckTotalsS(i1), t2 = ckTotalsS(i2);
-    if (!t1.started || !t2.started) return { text: '', win: null };
-    if (t2.runs > t1.runs) return { win: i2.team, text: `${nm[i2.team]} won by ${Math.max(CK_WICKETS - t2.wk, 0)} wicket${CK_WICKETS - t2.wk === 1 ? '' : 's'}` };
-    if (t1.runs > t2.runs) { const d = t1.runs - t2.runs; return { win: i1.team, text: `${nm[i1.team]} won by ${d} run${d === 1 ? '' : 's'}` }; }
-    return { win: null, text: 'Match tied' };
-  }
-  function renderCricketScorecard(match) {
-    const ck = match.cricket;
-    const nm = { A: match.teamA || 'House A', B: match.teamB || 'House B' };
-    const gid = 'ckg' + (++ckTabSeq);
-    const th = "padding:6px 4px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted);font-weight:500;text-align:right;";
-    const td = "padding:8px 4px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;";
-    const matches = (ck.matches || []).map((m, i) => ({ m, i })).filter(x => x.m);
-    const wins = { A: 0, B: 0 };
-    const cards = matches.map(({ m, i }) => {
-      const res = ckMatchResult(m, nm);
-      if (res.win) wins[res.win]++;
-      const inns = m.innings || [];
-      const tot = inns.map(x => ckTotalsS(x));
-      const scoreOf = side => {
-        const k = inns.findIndex(x => x.team === side);
-        if (k < 0 || !tot[k].started) return `<div class="mono" style="font-size:12px;color:var(--muted);">Yet to bat</div>`;
-        return `<div style="font-family:'Anton',sans-serif;font-size:26px;line-height:1.1;">${tot[k].runs}/${tot[k].wk}</div>${tot[k].overs ? `<div class="mono" style="font-size:11px;color:var(--muted);">(${escapeHtml(tot[k].overs)})</div>` : ''}`;
-      };
-      const teamBlock = side => `<div style="flex:1;text-align:center;min-width:110px;"><div style="font-weight:700;font-size:14px;margin-bottom:6px;${res.win === side ? 'color:#8a6a12;' : ''}">${escapeHtml(nm[side])}${res.win === side ? ' 🏆' : ''}</div>${scoreOf(side)}</div>`;
-      const tw = m.toss && m.toss.winner, dec = m.toss && m.toss.decision;
-      const tossLine = (tw && dec) ? `${nm[tw]} won the toss and chose to ${dec === 'bat' ? 'bat' : 'field'} first` : '';
-      const id = gid + 'i' + i;
-      const pane = (inn, idx) => {
-        const bats = inn.batting || [];
-        const played = bats.filter(b => String(b.howOut || '').trim().toLowerCase() !== 'did not bat');
-        const dnb = bats.filter(b => String(b.howOut || '').trim().toLowerCase() === 'did not bat').map(b => b.name);
-        const batRows = played.map(b => {
-          const r = Number(b.runs) || 0, bl = Number(b.balls) || 0;
-          return `<tr style="border-top:1px solid var(--line);">
-            <td style="padding:8px 4px;"><div style="font-weight:600;font-size:13.5px;">${escapeHtml(b.name)}</div><div style="font-size:11.5px;color:var(--muted);">${escapeHtml(b.howOut || '')}</div></td>
-            <td style="${td}font-weight:700;">${r}</td><td style="${td}">${bl || '—'}</td><td style="${td}">${Number(b.fours) || 0}</td><td style="${td}">${Number(b.sixes) || 0}</td><td style="${td}">${bl ? (r * 100 / bl).toFixed(2) : '—'}</td></tr>`;
-        }).join('');
-        const bowls = (inn.bowling || []).map(b => {
-          const p = String(b.overs || '0').split('.');
-          const balls = (parseInt(p[0], 10) || 0) * 6 + (parseInt(p[1], 10) || 0);
-          return `<tr style="border-top:1px solid var(--line);"><td style="padding:8px 4px;font-weight:600;font-size:13.5px;">${escapeHtml(b.name)}</td>
-            <td style="${td}">${escapeHtml(b.overs || '0')}</td><td style="${td}">${Number(b.maidens) || 0}</td><td style="${td}">${Number(b.runs) || 0}</td><td style="${td}font-weight:700;">${Number(b.wickets) || 0}</td><td style="${td}">${balls ? ((Number(b.runs) || 0) * 6 / balls).toFixed(2) : '—'}</td></tr>`;
-        }).join('');
-        const T = tot[idx];
-        return `<div data-ck-pane="${id}" data-idx="${idx}" style="display:${idx === 0 ? 'block' : 'none'};padding:4px 12px 12px;overflow-x:auto;">
-          <table style="width:100%;border-collapse:collapse;min-width:300px;">
-            <tr><th style="${th}text-align:left;">Batting</th><th style="${th}">R</th><th style="${th}">B</th><th style="${th}">4s</th><th style="${th}">6s</th><th style="${th}">S/R</th></tr>
-            ${batRows || `<tr><td colspan="6" style="padding:10px 4px;color:var(--muted);font-size:12.5px;">Yet to bat</td></tr>`}
-          </table>
-          ${played.length ? `<div style="display:flex;justify-content:space-between;padding:8px 4px;border-top:1px solid var(--line);font-size:13px;"><span style="color:var(--muted);">Extras</span><span>${Number(inn.extras) || 0}</span></div>
-          <div style="display:flex;justify-content:space-between;padding:8px 4px;border-top:1px solid var(--line);font-size:13.5px;font-weight:700;"><span>Total</span><span>${T.runs}/${T.wk}${T.overs ? ' (' + escapeHtml(T.overs) + ' ov)' : ''}</span></div>` : ''}
-          ${dnb.length ? `<div style="padding:6px 4px;font-size:12px;color:var(--muted);">Did not bat: ${dnb.map(escapeHtml).join(', ')}</div>` : ''}
-          ${bowls ? `<table style="width:100%;border-collapse:collapse;min-width:300px;margin-top:14px;"><tr><th style="${th}text-align:left;">Bowling (${escapeHtml(nm[inn.team === 'A' ? 'B' : 'A'])})</th><th style="${th}">O</th><th style="${th}">M</th><th style="${th}">R</th><th style="${th}">W</th><th style="${th}">Econ</th></tr>${bowls}</table>` : ''}
-        </div>`;
-      };
-      const tabs = inns.map((inn, idx) => `<button type="button" data-ck-tab="${id}" data-idx="${idx}" onclick="ckTab('${id}',${idx})"
-        style="flex:1;padding:12px 6px;background:none;border:none;border-bottom:${idx === 0 ? '2px solid #111' : '2px solid transparent'};color:${idx === 0 ? '#111' : 'var(--muted)'};font-family:'Inter',sans-serif;font-size:13px;cursor:pointer;">${idx === 0 ? '1st' : '2nd'} innings · ${escapeHtml(nm[inn.team])}</button>`).join('');
-      return `<div data-ck-match="${gid}" data-n="${i}" style="display:${m === matches[0].m ? 'block' : 'none'};border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;max-width:560px;">
-        <div style="padding:16px 14px 12px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">${teamBlock('A')}<div class="mono" style="font-size:11px;color:var(--muted);">vs</div>${teamBlock('B')}</div>
-          ${tossLine ? `<div style="text-align:center;font-size:12.5px;margin-top:12px;">🪙 ${escapeHtml(tossLine)}</div>` : ''}
-          ${res.text ? `<div style="text-align:center;font-size:13.5px;font-weight:700;margin-top:6px;">${escapeHtml(res.text)}</div>` : ''}
-          ${m.pom ? `<div style="text-align:center;margin-top:10px;"><span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#fff7e8;border:1px solid #e8c468;font-size:12px;"><span>⭐</span><span class="mono" style="font-size:10.5px;color:#8a6a12;font-weight:700;">PLAYER OF THE MATCH</span><span style="font-weight:600;">${escapeHtml(m.pom)}</span></span></div>` : ''}
-        </div>
-        <div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#f5f5f5;padding:8px 14px;" class="mono"><span style="font-size:11px;letter-spacing:.5px;">SCORECARD</span></div>
-        <div style="display:flex;border-bottom:1px solid var(--line);">${tabs}</div>
-        ${inns.map((inn, idx) => pane(inn, idx)).join('')}
-      </div>`;
-    });
-    if (!matches.length) return '<div class="mono" style="font-size:12.5px;color:var(--muted);">Scorecard to be announced.</div>';
-    const pills = matches.map(({ i }, k) => `<button type="button" data-ck-mpill="${gid}" data-n="${i}" onclick="ckMatch('${gid}',${i})" style="padding:6px 14px;border:1px solid #111;border-radius:999px;background:${k === 0 ? '#111' : '#fff'};color:${k === 0 ? '#fff' : '#111'};font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.5px;cursor:pointer;">MATCH ${i + 1}</button>`).join('');
-    const series = (wins.A || wins.B) ? `<div style="margin:8px 0 10px;font-weight:700;font-size:13.5px;">${escapeHtml(nm.A)} <span style="font-family:'Anton',sans-serif;font-size:18px;">${wins.A} – ${wins.B}</span> ${escapeHtml(nm.B)}${match.winner ? ` &nbsp;·&nbsp; 🏆 ${escapeHtml(match.winner)}` : ''}</div>` : '';
-    return `<div style="width:100%;">${series}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">${pills}</div>${cards.join('')}</div>`;
-  }
-  function renderCricketCaps(caps) {
-    if (!caps || ((!caps.orange || !caps.orange.length) && (!caps.purple || !caps.purple.length))) return '';
-    const list = (arr, key, label, color) => arr.map((p, i) => `
-      <div style="display:flex;align-items:center;gap:10px;padding:7px 0;${i ? 'border-top:1px solid var(--line);' : ''}">
-        <span style="font-size:${i === 0 ? '20px' : '12px'};width:24px;text-align:center;">${i === 0 ? (key === 'runs' ? '🟠' : '🟣') : (i + 1)}</span>
-        <div style="flex:1;min-width:0;"><div style="font-weight:${i === 0 ? 700 : 600};font-size:13.5px;">${escapeHtml(p.name)}</div><div class="mono" style="font-size:10.5px;color:var(--muted);">${escapeHtml(p.team || '')}</div></div>
-        <div style="font-family:'Anton',sans-serif;font-size:${i === 0 ? '22px' : '16px'};color:${i === 0 ? color : 'inherit'};">${p[key]}<span class="mono" style="font-size:10px;color:var(--muted);margin-left:3px;">${label}</span></div>
-      </div>`).join('');
-    const box = (title, bg, body) => `<div style="flex:1;min-width:240px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;">
-      <div style="padding:8px 14px;background:${bg};color:#fff;font-family:'Anton',sans-serif;letter-spacing:.5px;font-size:14px;">${title}</div><div style="padding:6px 14px 8px;">${body}</div></div>`;
-    return `<div style="width:100%;margin-bottom:6px;"><div class="mono" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px;">🏏 Cricket tournament</div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        ${box('ORANGE CAP · MOST RUNS', '#ff6a13', list(caps.orange || [], 'runs', 'runs', '#ff6a13') || '<div class="mono" style="padding:10px 0;font-size:12px;color:var(--muted);">No data yet</div>')}
-        ${box('PURPLE CAP · MOST WICKETS', '#6a2c91', list(caps.purple || [], 'wickets', 'wkts', '#6a2c91') || '<div class="mono" style="padding:10px 0;font-size:12px;color:var(--muted);">No data yet</div>')}
-      </div></div>`;
-  }
-
   function renderMatchScoreboard(match) {
     if (!match || (!match.teamA && !match.teamB)) {
       return '<div class="mono" style="font-size:12.5px;color:var(--muted);">Result to be announced.</div>';
     }
-    if (match.cricket) return renderCricketScorecard(match);
     const isWinnerA = match.winner && match.winner === match.teamA;
     const isWinnerB = match.winner && match.winner === match.teamB;
     // Group the flat periods list back for display. Three label shapes are
@@ -2697,14 +2241,12 @@
     const scoreBuckets = { 1: {}, 2: {}, 3: {} };
     const quarterBuckets = { 1: {}, 2: {}, 3: {} };
     const simpleScores = {};
-    const mvpByMatch = {};
     let isScoreMode = false, isSimpleMode = false, isQuarterMode = false;
     (match.periods || []).forEach(p => {
       const qM = /^M-(\d+)\s*\((Q[1-4]|OT|MVP)\)$/i.exec(String(p.label || '').trim());
       if (qM) {
-        const qn = Math.min(3, Math.max(1, parseInt(qM[1], 10)));
-        if (qM[2].toLowerCase() === 'mvp') { mvpByMatch[qn] = p.scoreA; } else { isQuarterMode = true; }
-        quarterBuckets[qn][qM[2].toLowerCase()] = p;
+        isQuarterMode = true;
+        quarterBuckets[Math.min(3, Math.max(1, parseInt(qM[1], 10)))][qM[2].toLowerCase()] = p;
         return;
       }
       const setM = /^M-(\d+)\s*\(Set-(\d+)\)$/i.exec(String(p.label || '').trim());
@@ -2811,8 +2353,6 @@
         </div>`).join('');
       rows = matchCols ? `<div style="display:flex;gap:26px;flex-wrap:wrap;margin-top:2px;">${matchCols}</div>` : '';
     }
-    const mvpLine = (!isQuarterMode && Object.keys(mvpByMatch).length) ? `
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">${Object.keys(mvpByMatch).sort().map(n => `<span style="display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#fff7e8;border:1px solid #e8c468;font-size:12px;"><span>⭐</span><span class="mono" style="font-size:10.5px;color:#8a6a12;font-weight:700;">MATCH ${n} MVP</span><span style="font-weight:600;">${escapeHtml(mvpByMatch[n])}</span></span>`).join('')}</div>` : '';
     const winnerBox = match.winner ? `
       <div style="margin-top:10px;padding:8px 12px;background:#fff7e8;border:1px solid #e8c468;border-radius:3px;display:inline-flex;align-items:center;gap:8px;">
         <span style="font-size:15px;">🏆</span>
@@ -2826,7 +2366,6 @@
         <span style="${isWinnerB ? 'color:#8a6a12;' : ''}">${escapeHtml(match.teamB || 'Team B')}</span>
       </div>
       ${rows}
-      ${mvpLine}
       ${winnerBox}
     `;
   }
@@ -2899,9 +2438,8 @@
       let activeFilter = 'ALL';
       const paintList = () => {
         const shown = data.results.filter(r => activeFilter === 'ALL' || bucketOf(r) === activeFilter);
-        const capsHtml = (state.activeSection === 'SPORTS' && (activeFilter === 'ALL' || activeFilter === 'GROUP')) ? renderCricketCaps(data.caps) : '';
         container.innerHTML = shown.length
-          ? capsHtml + shown.map(renderResultRow).join('')
+          ? shown.map(renderResultRow).join('')
           : '<div class="event-row"><span class="mono" style="color:var(--muted);">No results published in this category yet.</span></div>';
         container.querySelectorAll('.gallery-btn').forEach(btn => {
           btn.addEventListener('click', () => openGalleryModal(btn.dataset.eventName, JSON.parse(btn.dataset.photos)));
@@ -3331,14 +2869,14 @@
 
       body.querySelectorAll('[data-remove-reg]').forEach(btn => {
         btn.addEventListener('click', withLoading(btn, async () => {
-          if (!(await showConfirm(btn.dataset.removeTeamId ? 'This will remove both partners from this doubles event. Continue?' : 'Remove this registration?'))) return;
+          if (!confirm(btn.dataset.removeTeamId ? 'This will remove both partners from this doubles event. Continue?' : 'Remove this registration?')) return;
           try {
             await api('adminRemoveRegistration', { eventId: currentModalEventId, regNo: btn.dataset.removeReg });
             const data = await api('adminListRegistrations', { eventId: currentModalEventId });
             showRegsModal(eventName, data.registrations, currentModalEventId);
             await loadAdminEvents(); // registration counts elsewhere may depend on this
           } catch (err) {
-            showAlert(err.message, { title: 'Something went wrong', icon: '⚠️' });
+            alert(err.message);
           }
         }));
       });
@@ -3359,14 +2897,14 @@
 
       body.querySelectorAll('[data-remove-reg]').forEach(btn => {
         btn.addEventListener('click', withLoading(btn, async () => {
-          if (!(await showConfirm(btn.dataset.removeTeamId ? 'This will remove both partners from this doubles event. Continue?' : 'Remove this registration?'))) return;
+          if (!confirm(btn.dataset.removeTeamId ? 'This will remove both partners from this doubles event. Continue?' : 'Remove this registration?')) return;
           try {
             await api('adminRemoveRegistration', { eventId: currentModalEventId, regNo: btn.dataset.removeReg });
             const data = await api('adminListRegistrations', { eventId: currentModalEventId });
             showRegsModal(eventName, data.registrations, currentModalEventId);
             await loadAdminEvents(); // registration counts elsewhere may depend on this
           } catch (err) {
-            showAlert(err.message, { title: 'Something went wrong', icon: '⚠️' });
+            alert(err.message);
           }
         }));
       });
@@ -3499,7 +3037,7 @@
     const regNos = document.getElementById('bulkRegNosInput').value.trim();
     if (!regNos) { setMsg(msg, 'Paste at least one registration number.', false); return; }
     if (!currentModalEventId) { setMsg(msg, 'No event selected.', false); return; }
-    if (!(await showConfirm('Remove all these registrations from this event?'))) return;
+    if (!confirm('Remove all these registrations from this event?')) return;
     try {
       const result = await api('adminBulkRemoveRegistrations', { eventId: currentModalEventId, regNos });
       document.getElementById('bulkRegNosInput').value = '';
@@ -3590,7 +3128,7 @@
       btn.textContent = 'Copied!';
       setTimeout(() => { btn.textContent = original; }, 1500);
     } catch (e) {
-      showAlert(text, { title: 'Copy this list', icon: '📋', pre: true }); // clipboard blocked (e.g. local file:// in some browsers) — fall back
+      alert(text); // clipboard blocked (e.g. local file:// in some browsers) — fall back
     }
   });
 
@@ -3610,7 +3148,6 @@
       if (tab.dataset.tab === 'notice') loadNoticeAdmin();
       if (tab.dataset.tab === 'results') loadResultsAdminTab();
       if (tab.dataset.tab === 'houses') loadHousesAdminTab();
-      if (tab.dataset.tab === 'stats') loadStatsTab();
     });
   });
 
@@ -3844,7 +3381,7 @@
       });
       container.querySelectorAll('[data-notice-delete]').forEach(btn => {
         btn.addEventListener('click', withLoading(btn, async () => {
-          if (!(await showConfirm('Delete this notice?'))) return;
+          if (!confirm('Delete this notice?')) return;
           await api('adminDeleteNotice', { noticeId: btn.dataset.noticeDelete });
           await renderNoticesList();
         }));
@@ -3887,7 +3424,7 @@
         : '<span class="mono" style="font-size:11px;color:var(--muted);">No photos yet.</span>';
       grid.querySelectorAll('[data-delete-notice-photo]').forEach(btn => {
         btn.addEventListener('click', withLoading(btn, async () => {
-          if (!(await showConfirm('Delete this photo?'))) return;
+          if (!confirm('Delete this photo?')) return;
           await api('adminDeleteEventPhoto', { photoId: btn.dataset.deleteNoticePhoto }); // same delete fn works for both owners
           await loadNoticePhotoGrid(noticeId);
         }));
@@ -4058,7 +3595,7 @@
       </div>`).join('');
     box.querySelectorAll('.delete-house-btn').forEach(btn => {
       btn.addEventListener('click', withLoading(btn, async () => {
-        if (!(await showConfirm('Remove this house? Past results already published keep their recorded winner text, but it will drop out of dropdowns for new results.'))) return;
+        if (!confirm('Remove this house? Past results already published keep their recorded winner text, but it will drop out of dropdowns for new results.')) return;
         await api('adminDeleteHouse', { houseId: btn.dataset.houseId });
         await loadHousesCache();
         renderHousesList();
@@ -4159,9 +3696,7 @@
       const championLine = data.allDone && data.champions.length
         ? `<div style="font-family:'Anton',sans-serif;font-size:16px;color:var(--court-navy);margin-bottom:8px;">🏆 Champion${data.champions.length > 1 ? 's' : ''}: ${data.champions.map(escapeHtml).join(' & ')}</div>`
         : '';
-      const sportsChampLine = data.trackFieldComplete && (data.sportsChampions.length || data.sportsRunnersUp.length)
-        ? `<div style="font-size:13px;margin-bottom:12px;">${data.sportsChampions.length ? `🏆 Sports Champion${data.sportsChampions.length > 1 ? 's' : ''}: <strong>${data.sportsChampions.map(escapeHtml).join(' & ')}</strong>` : ''}${data.sportsRunnersUp.length ? `&nbsp;&nbsp;·&nbsp;&nbsp;🥈 Runner-up${data.sportsRunnersUp.length > 1 ? 's' : ''}: <strong>${data.sportsRunnersUp.map(escapeHtml).join(' & ')}</strong>` : ''}</div>`
-        : '';
+      const sportsChampLine = individualChampionsHtml(data);
       box.innerHTML = championLine + sportsChampLine + `
         <table>
           <thead><tr><th>House</th><th>Sports</th><th>Cultural</th><th>Total</th></tr></thead>
@@ -4189,7 +3724,7 @@
   }));
 
   let currentResultsEventCategory = '';
-  let currentResultsScoreVariant = 'sets'; // 'sets' | 'halves' | 'quarters' | 'simple' | 'cricket'
+  let currentResultsScoreVariant = 'sets'; // 'sets' | 'halves' | 'quarters' | 'simple'
   let currentResultsDoublesTeams = []; // grouped partner pairs for the Doubles results dropdown
 
   // Sports that play to a single match score rather than a series of sets
@@ -4210,7 +3745,6 @@
   }
   function scoreVariantFor(section, eventName) {
     if (String(section || '').toUpperCase() === 'CULTURAL') return 'simple';
-    if (String(eventName || '').toLowerCase().includes('cricket')) return 'cricket';
     if (isQuarterSport(eventName)) return 'quarters';
     if (isScoreModeSport(eventName)) return 'halves';
     return 'sets';
@@ -4251,8 +3785,6 @@
         </div>
         <button type="button" class="btn btn-outline btn-small mc-add-pen" style="border-color:var(--line);color:var(--graphite);width:100%;">+ Add penalties (if drawn)</button>
       ` : ''}
-      <div style="margin-top:10px;"><div class="mono" style="font-size:10.5px;color:var(--muted);margin-bottom:4px;">⭐ Player of the match</div>
-        <input class="mc-mvp" placeholder="Player name (optional)" style="width:100%;min-width:0;padding:7px 8px;border:1px solid var(--line);background:var(--chalk);font-family:'IBM Plex Mono',monospace;font-size:12.5px;border-radius:2px;"></div>
     `;
     if (allowPenalty) {
       col.querySelector('.mc-add-pen').addEventListener('click', () => {
@@ -4274,14 +3806,12 @@
     [1, 2, 3].forEach(n => wrap.appendChild(buildScoreMatchColumn(n)));
     const cols = { 1: wrap.querySelector('[data-match-no="1"]'), 2: wrap.querySelector('[data-match-no="2"]'), 3: wrap.querySelector('[data-match-no="3"]') };
     (periods || []).forEach(p => {
-      const m = /^M-(\d+)\s*\((1st Half|2nd Half|Penalty|MVP)\)$/i.exec(String(p.label || '').trim());
+      const m = /^M-(\d+)\s*\((1st Half|2nd Half|Penalty)\)$/i.exec(String(p.label || '').trim());
       if (!m) return;
       const col = cols[Math.min(3, Math.max(1, parseInt(m[1], 10)))];
       if (!col) return;
       const kind = m[2].toLowerCase();
-      if (kind === 'mvp') {
-        col.querySelector('.mc-mvp').value = p.scoreA || '';
-      } else if (kind === '1st half') {
+      if (kind === '1st half') {
         col.querySelector('.mc-h1-a').value = p.scoreA || '';
         col.querySelector('.mc-h1-b').value = p.scoreB || '';
       } else if (kind === '2nd half') {
@@ -4311,8 +3841,6 @@
         const penB = col.querySelector('.mc-pen-b').value.trim();
         if (penA || penB) periods.push({ label: `M-${matchNo} (Penalty)`, scoreA: penA, scoreB: penB });
       }
-      const mvp = col.querySelector('.mc-mvp');
-      if (mvp && mvp.value.trim()) periods.push({ label: `M-${matchNo} (MVP)`, scoreA: mvp.value.trim(), scoreB: '' });
     });
     return periods;
   }
@@ -4474,8 +4002,6 @@
       </div>
       <div class="match-col-sets"></div>
       <button type="button" class="btn btn-outline btn-small mc-add-set" style="border-color:var(--line);color:var(--graphite);width:100%;margin-top:4px;">+ Add set</button>
-      <div style="margin-top:10px;"><div class="mono" style="font-size:10.5px;color:var(--muted);margin-bottom:4px;">⭐ Player of the match</div>
-        <input class="mc-mvp" placeholder="Player name (optional)" style="width:100%;min-width:0;padding:7px 8px;border:1px solid var(--line);background:var(--chalk);font-family:'IBM Plex Mono',monospace;font-size:12.5px;border-radius:2px;"></div>
     `;
     col.querySelector('.mc-add-set').addEventListener('click', () => {
       addSetRow(col, {});
@@ -4515,12 +4041,6 @@
     const wrap = document.getElementById('matchColumns');
     const cols = { 1: wrap.querySelector('[data-match-no="1"]'), 2: wrap.querySelector('[data-match-no="2"]'), 3: wrap.querySelector('[data-match-no="3"]') };
     (periods || []).forEach(p => {
-      const mv = /^M-(\d+)\s*\(MVP\)$/i.exec(String(p.label || '').trim());
-      if (mv) {
-        const c = cols[Math.min(3, Math.max(1, parseInt(mv[1], 10)))];
-        if (c) c.querySelector('.mc-mvp').value = p.scoreA || '';
-        return;
-      }
       const m = /^M-(\d+)\s*\(Set-(\d+)\)$/i.exec(String(p.label || '').trim());
       const matchNo = m ? Math.min(3, Math.max(1, parseInt(m[1], 10))) : 1;
       addSetRow(cols[matchNo], p);
@@ -4536,195 +4056,9 @@
         if (!scoreA && !scoreB) return;
         periods.push({ label: `M-${matchNo} (Set-${i + 1})`, scoreA, scoreB });
       });
-      const mvp = col.querySelector('.mc-mvp');
-      if (mvp && mvp.value.trim()) periods.push({ label: `M-${matchNo} (MVP)`, scoreA: mvp.value.trim(), scoreB: '' });
     });
     return periods;
   }
-
-  // ---------- CRICKET scorecard editor (admin) ----------
-  // cricket = { matches: [ {toss:{winner,decision}, pom, innings:[{team,batting,extras,overs,bowling} x2]} | null x3 ] }
-  // Innings 1 is played by the toss's bat-first house; innings 2 by the other.
-  // Bowling table of an innings = the OTHER house's bowlers.
-  let cricketRoster = [];
-  const CK_INP = "width:100%;min-width:0;padding:7px 8px;border:1px solid var(--line);background:var(--chalk);font-family:'IBM Plex Mono',monospace;font-size:12.5px;border-radius:6px;";
-  const CK_SEL = "width:100%;padding:10px 12px;border:1px solid var(--line);background:var(--chalk);font-family:'Inter',sans-serif;font-size:13.5px;border-radius:2px;";
-  const CK_BTN = "border-color:var(--line);color:var(--graphite);";
-  function ckNum(cls, ph, v) { return `<input class="${cls}" inputmode="decimal" placeholder="${ph}" value="${escapeHtml(v == null ? '' : String(v))}" style="${CK_INP}text-align:center;padding:7px 4px;">`; }
-  function ckBatRow(b) {
-    b = b || {};
-    const d = document.createElement('div');
-    d.className = 'ck-bat-row';
-    d.style.cssText = 'border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;background:#fff;';
-    d.innerHTML = `
-      <div style="display:flex;gap:6px;margin-bottom:6px;">
-        <input class="ck-name" list="ckPlayersDL" placeholder="Batter name" value="${escapeHtml(b.name || '')}" style="${CK_INP}flex:1.2;">
-        <input class="ck-how" list="ckHowDL" placeholder="c Ishan b Naman / not out" value="${escapeHtml(b.howOut || '')}" style="${CK_INP}flex:1.6;">
-        <button type="button" class="btn btn-outline btn-small ck-del" style="${CK_BTN}padding:4px 8px;">✕</button>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
-        ${ckNum('ck-runs', 'R', b.runs)}${ckNum('ck-balls', 'B', b.balls)}${ckNum('ck-4s', '4s', b.fours)}${ckNum('ck-6s', '6s', b.sixes)}
-      </div>`;
-    d.querySelector('.ck-del').addEventListener('click', () => { d.remove(); ckRefreshSummary(); });
-    return d;
-  }
-  function ckBowlRow(b) {
-    b = b || {};
-    const d = document.createElement('div');
-    d.className = 'ck-bowl-row';
-    d.style.cssText = 'border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;background:#fff;';
-    d.innerHTML = `
-      <div style="display:flex;gap:6px;margin-bottom:6px;">
-        <input class="ck-name" list="ckPlayersDL" placeholder="Bowler name" value="${escapeHtml(b.name || '')}" style="${CK_INP}">
-        <button type="button" class="btn btn-outline btn-small ck-del" style="${CK_BTN}padding:4px 8px;">✕</button>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
-        ${ckNum('ck-overs', 'Overs', b.overs)}${ckNum('ck-mdn', 'Maidens', b.maidens)}${ckNum('ck-runs', 'Runs', b.runs)}${ckNum('ck-wkts', 'Wickets', b.wickets)}
-      </div>`;
-    d.querySelector('.ck-del').addEventListener('click', () => d.remove());
-    return d;
-  }
-  function ckInningsBlock(idx, data) {
-    data = data || {};
-    const box = document.createElement('div');
-    box.className = 'ck-inn';
-    box.dataset.idx = idx;
-    box.style.cssText = 'border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px;';
-    box.innerHTML = `
-      <div class="ck-inn-title" style="font-family:'Anton',sans-serif;font-size:16px;letter-spacing:.5px;margin-bottom:10px;"></div>
-      <div class="mono" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:6px;">Batting</div>
-      <div class="ck-bat-list"></div>
-      <button type="button" class="btn btn-outline btn-small ck-add-bat" style="${CK_BTN}width:100%;margin-bottom:10px;">+ Add batter</button>
-      <div style="display:flex;gap:8px;margin-bottom:14px;">
-        <div style="flex:1;"><div class="mono" style="font-size:10.5px;color:var(--muted);margin-bottom:4px;">Extras</div>${ckNum('ck-extras', '0', data.extras)}</div>
-        <div style="flex:1;"><div class="mono" style="font-size:10.5px;color:var(--muted);margin-bottom:4px;">Overs played (e.g. 19.3)</div>${ckNum('ck-team-overs', '0', data.overs)}</div>
-      </div>
-      <div class="ck-bowl-title mono" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:6px;"></div>
-      <div class="ck-bowl-list"></div>
-      <button type="button" class="btn btn-outline btn-small ck-add-bowl" style="${CK_BTN}width:100%;">+ Add bowler</button>`;
-    const bl = box.querySelector('.ck-bat-list'), wl = box.querySelector('.ck-bowl-list');
-    (data.batting || []).forEach(b => bl.appendChild(ckBatRow(b)));
-    (data.bowling || []).forEach(b => wl.appendChild(ckBowlRow(b)));
-    box.querySelector('.ck-add-bat').addEventListener('click', () => bl.appendChild(ckBatRow()));
-    box.querySelector('.ck-add-bowl').addEventListener('click', () => wl.appendChild(ckBowlRow()));
-    return box;
-  }
-  function ckMatchBlock(n, data) {
-    data = data || {};
-    const m = document.createElement('div');
-    m.className = 'ck-match';
-    m.dataset.m = n;
-    m.innerHTML = `
-      <div class="inline-form" style="margin:0 0 6px;">
-        <div class="field" style="flex:1;"><label>🪙 Toss won by</label><select class="ck-toss" style="${CK_SEL}"></select></div>
-        <div class="field" style="flex:1;"><label>Elected to</label>
-          <select class="ck-dec" style="${CK_SEL}"><option value="">Select…</option><option value="bat">Bat first</option><option value="field">Field first</option></select></div>
-      </div>
-      <div class="ck-note mono" style="font-size:11px;color:var(--muted);margin:0 0 12px;"></div>
-      <div class="ck-inns"></div>
-      <div class="field" style="margin-top:4px;"><label>⭐ Player of the match</label>
-        <input class="ck-pom" list="ckPlayersDL" placeholder="Player name" value="${escapeHtml(data.pom || '')}" style="${CK_INP}"></div>
-      <div class="ck-result" style="margin-top:12px;padding:10px 12px;border-radius:8px;background:#fff7e8;border:1px solid #e8c468;font-size:13px;display:none;"></div>`;
-    m.dataset.tossWinner = (data.toss && data.toss.winner) || '';
-    m.querySelector('.ck-dec').value = (data.toss && data.toss.decision) || '';
-    const inns = m.querySelector('.ck-inns');
-    inns.appendChild(ckInningsBlock(0, (data.innings || [])[0]));
-    inns.appendChild(ckInningsBlock(1, (data.innings || [])[1]));
-    return m;
-  }
-  function ckNames() {
-    return { A: document.getElementById('matchTeamASelect').value.trim() || 'House A', B: document.getElementById('matchTeamBSelect').value.trim() || 'House B' };
-  }
-  function loadCricketIntoColumns(ck) {
-    const wrap = document.getElementById('matchColumns');
-    wrap.innerHTML = '';
-    const root = document.createElement('div');
-    root.dataset.mode = 'cricket';
-    root.style.cssText = 'width:100%;';
-    root.innerHTML = `
-      <datalist id="ckPlayersDL">${cricketRoster.map(n => `<option value="${escapeHtml(n)}">`).join('')}</datalist>
-      <datalist id="ckHowDL"><option value="not out"><option value="did not bat"><option value="retired hurt"><option value="lbw b "><option value="run out ()"><option value="c  b "><option value="st  b "><option value="b "><option value="hit wicket b "></datalist>
-      <div class="field" style="margin-bottom:14px;"><label>Match</label>
-        <select id="ckMatchSel" style="${CK_SEL}"><option value="0">Match 1</option><option value="1">Match 2</option><option value="2">Match 3 (optional)</option></select></div>
-      <div id="ckMatches"></div>
-      <div id="ckSeries" class="mono" style="font-size:12px;margin-top:4px;"></div>`;
-    wrap.appendChild(root);
-    const ms = root.querySelector('#ckMatches');
-    [0, 1, 2].forEach(i => ms.appendChild(ckMatchBlock(i, ((ck && ck.matches) || [])[i])));
-    const show = () => ms.querySelectorAll('.ck-match').forEach(m => { m.style.display = m.dataset.m === root.querySelector('#ckMatchSel').value ? 'block' : 'none'; });
-    root.querySelector('#ckMatchSel').addEventListener('change', show);
-    root.addEventListener('input', ckRefreshSummary);
-    root.addEventListener('change', ckRefreshSummary);
-    show();
-    ckRefreshSummary(true);
-  }
-  function refreshCricketLabels() { ckRefreshSummary(); }
-  // Updates titles, toss options, live per-match result and the series winner.
-  function ckRefreshSummary(initial) {
-    const root = document.querySelector('#matchColumns [data-mode="cricket"]');
-    if (!root) return;
-    const nm = ckNames();
-    root.querySelectorAll('.ck-match').forEach(m => {
-      const tw = m.querySelector('.ck-toss');
-      const prev = tw.value || m.dataset.tossWinner || '';
-      const opts = `<option value="">Select…</option><option value="A">${escapeHtml(nm.A)}</option><option value="B">${escapeHtml(nm.B)}</option>`;
-      if (tw.innerHTML !== opts) { tw.innerHTML = opts; }
-      tw.value = prev; m.dataset.tossWinner = '';
-      const dec = m.querySelector('.ck-dec').value;
-      const first = (tw.value && dec) ? (((tw.value === 'A') === (dec === 'bat')) ? 'A' : 'B') : null;
-      const sides = first ? [first, first === 'A' ? 'B' : 'A'] : ['A', 'B'];
-      m.querySelector('.ck-note').textContent = first ? `${nm[first]} bat first.` : 'Pick the toss winner and what they chose — that decides who bats first.';
-      m.querySelectorAll('.ck-inn').forEach((inn, i) => {
-        const bat = sides[i], bowl = sides[i] === 'A' ? 'B' : 'A';
-        inn.querySelector('.ck-inn-title').textContent = `${i === 0 ? '1st' : '2nd'} innings — ${nm[bat]} batting`;
-        inn.querySelector('.ck-bowl-title').textContent = `Bowling — ${nm[bowl]}'s bowlers`;
-      });
-    });
-    const ck = collectCricket();
-    const box = root.querySelector('#ckSeries');
-    const wins = { A: 0, B: 0 };
-    root.querySelectorAll('.ck-match').forEach((m, i) => {
-      const res = ck && ck.matches[i] ? ckMatchResult(ck.matches[i], nm) : { text: '', win: null };
-      const el = m.querySelector('.ck-result');
-      el.style.display = res.text ? 'block' : 'none';
-      el.innerHTML = res.text ? `🏆 <b>${escapeHtml(res.text)}</b>` : '';
-      if (res.win) wins[res.win]++;
-    });
-    box.textContent = (wins.A || wins.B) ? `Series: ${nm.A} ${wins.A} – ${wins.B} ${nm.B}` : '';
-    if (initial === true) return;
-    const sel = document.getElementById('matchWinnerSelect');
-    if (sel) {
-      if (wins.A >= 2 && wins.A > wins.B) sel.value = nm.A;
-      else if (wins.B >= 2 && wins.B > wins.A) sel.value = nm.B;
-    }
-  }
-  document.getElementById('matchTeamASelect').addEventListener('change', () => ckRefreshSummary());
-  document.getElementById('matchTeamBSelect').addEventListener('change', () => ckRefreshSummary());
-  function collectCricket() {
-    const root = document.querySelector('#matchColumns [data-mode="cricket"]');
-    if (!root) return null;
-    const val = (el, c) => el.querySelector(c).value.trim();
-    const matches = Array.from(root.querySelectorAll('.ck-match')).map(m => {
-      const tw = val(m, '.ck-toss'), dec = val(m, '.ck-dec');
-      const first = (tw && dec) ? (((tw === 'A') === (dec === 'bat')) ? 'A' : 'B') : 'A';
-      const sides = [first, first === 'A' ? 'B' : 'A'];
-      const innings = Array.from(m.querySelectorAll('.ck-inn')).map((inn, i) => ({
-        team: sides[i],
-        batting: Array.from(inn.querySelectorAll('.ck-bat-row')).map(r => ({
-          name: val(r, '.ck-name'), howOut: val(r, '.ck-how'), runs: val(r, '.ck-runs'), balls: val(r, '.ck-balls'), fours: val(r, '.ck-4s'), sixes: val(r, '.ck-6s')
-        })).filter(b => b.name),
-        bowling: Array.from(inn.querySelectorAll('.ck-bowl-row')).map(r => ({
-          name: val(r, '.ck-name'), overs: val(r, '.ck-overs'), maidens: val(r, '.ck-mdn'), runs: val(r, '.ck-runs'), wickets: val(r, '.ck-wkts')
-        })).filter(b => b.name),
-        extras: val(inn, '.ck-extras'), overs: val(inn, '.ck-team-overs')
-      }));
-      const pom = val(m, '.ck-pom');
-      const empty = !tw && !dec && !pom && innings.every(x => !x.batting.length && !x.bowling.length);
-      return empty ? null : { toss: { winner: tw, decision: dec }, pom, innings };
-    });
-    return matches.every(x => !x) ? null : { matches };
-  }
-  function ckSummaryPeriods() { return []; }
 
   // ---------- HOUSES (shared cache used by results editor + add-players + Houses tab) ----------
   let housesCache = []; // [{houseId, name}]
@@ -4784,11 +4118,8 @@
       if (isGroup) {
         const m = savedResults.match || {};
         populateMatchTeamSelects(m.teamA || '', m.teamB || '');
-        document.getElementById('matchColumnsHint').classList.toggle('hidden', currentResultsScoreVariant === 'simple' || currentResultsScoreVariant === 'cricket');
-        cricketRoster = Array.from(new Set((regsData.registrations || []).map(r => r.name).filter(Boolean)));
-        if (currentResultsScoreVariant === 'cricket') {
-          loadCricketIntoColumns(m.cricket || null);
-        } else if (currentResultsScoreVariant === 'quarters') {
+        document.getElementById('matchColumnsHint').classList.toggle('hidden', currentResultsScoreVariant === 'simple');
+        if (currentResultsScoreVariant === 'quarters') {
           loadQuarterPeriodsIntoColumns(m.periods || []);
         } else if (currentResultsScoreVariant === 'halves') {
           loadScorePeriodsIntoColumns(m.periods || []);
@@ -4884,14 +4215,11 @@
       const winner = document.getElementById('matchWinnerSelect').value.trim();
       if (resultsPublished && (!teamA || !teamB)) { setMsg(msg, 'Pick both houses before publishing.', false); return; }
       if (resultsPublished && (!winner || (winner !== teamA && winner !== teamB))) { setMsg(msg, 'Pick a winner before publishing — group events need a decided result.', false); return; }
-      let cricket = null;
-      if (currentResultsScoreVariant === 'cricket') cricket = collectCricket();
-      const periods = currentResultsScoreVariant === 'cricket' ? ckSummaryPeriods(cricket)
-        : currentResultsScoreVariant === 'quarters' ? collectQuarterPeriods()
+      const periods = currentResultsScoreVariant === 'quarters' ? collectQuarterPeriods()
         : currentResultsScoreVariant === 'halves' ? collectScorePeriods()
         : currentResultsScoreVariant === 'simple' ? collectSimpleScorePeriods()
         : collectPeriodsFromMatchColumns();
-      payload.match = { teamA, teamB, winner, periods, cricket };
+      payload.match = { teamA, teamB, winner, periods };
     } else {
       const isDoubles = currentResultsEventCategory === 'DOUBLES';
       payload.positions = [1, 2, 3].map(n => {
@@ -4934,7 +4262,7 @@
         </div>`).join('');
       grid.querySelectorAll('[data-delete-photo]').forEach(btn => {
         btn.addEventListener('click', withLoading(btn, async () => {
-          if (!(await showConfirm('Delete this photo?'))) return;
+          if (!confirm('Delete this photo?')) return;
           await api('adminDeleteEventPhoto', { photoId: btn.dataset.deletePhoto });
           await loadPhotoGrid(eventId);
         }));
@@ -5159,7 +4487,7 @@
       });
       container.querySelectorAll('[data-delete]').forEach(btn => {
         btn.addEventListener('click', withLoading(btn, async () => {
-          if (!(await showConfirm('Delete this event and all its registrations?'))) return;
+          if (!confirm('Delete this event and all its registrations?')) return;
           await api('adminDeleteEvent', { eventId: btn.dataset.delete });
           await loadAdminEvents();
         }));
@@ -5348,7 +4676,7 @@
 
   document.getElementById('addAllStandardBtn').addEventListener('click', withLoading(document.getElementById('addAllStandardBtn'), async () => {
     const msg = document.getElementById('templateEventMsg');
-    if (!(await showConfirm("Create this season's copy of every standard event that doesn't exist yet? Dates will be left to be decided."))) return;
+    if (!confirm("Create this season's copy of every standard event that doesn't exist yet? Dates will be left to be decided.")) return;
     try {
       const res = await api('adminCreateSeasonEventsFromLibrary', {});
       setMsg(msg, res.count ? `Added ${res.count} event${res.count === 1 ? '' : 's'} for ${res.season}: ${res.added.join(', ')}.` : 'Nothing to add — every standard event already exists this season.', true);
@@ -5360,7 +4688,7 @@
     const sel = document.getElementById('templateEventSelect');
     const t = eventTemplatesCache.find(x => x.templateId === sel.value);
     if (!t) { setMsg(msg, 'Pick an event from the library first.', false); return; }
-    if (!(await showConfirm(`Remove "${t.name}" from the library? It won't be offered in future seasons (events already created are not affected).`))) return;
+    if (!confirm(`Remove "${t.name}" from the library? It won't be offered in future seasons (events already created are not affected).`)) return;
     try {
       await api('adminDeleteEventTemplate', { templateId: t.templateId });
       sel.value = '';
@@ -5480,7 +4808,7 @@
 
       tbody.querySelectorAll('[data-reset]').forEach(btn => {
         btn.addEventListener('click', withLoading(btn, async () => {
-          if (!(await showConfirm('Reset password to default (omsrisairam) for ' + btn.dataset.reset + '?'))) return;
+          if (!confirm('Reset password to default (omsrisairam) for ' + btn.dataset.reset + '?')) return;
           await api('adminResetPassword', { regNo: btn.dataset.reset });
           await loadAdminUsers();
         }));

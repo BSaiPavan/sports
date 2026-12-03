@@ -232,6 +232,12 @@
   .toast-link{display:inline-block;margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--ball-orange);text-decoration:none;font-weight:600;cursor:pointer;}
   .toast-photo-btn{padding:0;border:1px solid rgba(245,243,236,.3);border-radius:3px;background:none;cursor:pointer;overflow:hidden;line-height:0;}
 
+  .medal{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;font:700 11px 'IBM Plex Mono',monospace;color:#fff;vertical-align:-4px;margin-right:2px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.18);text-shadow:0 1px 0 rgba(0,0,0,.25);}
+  .lb-podium-medal .medal{width:36px;height:36px;font-size:19px;margin:0;}
+  .lb-medals .medal{width:17px;height:17px;font-size:10px;vertical-align:-3px;}
+  .medal.m1{background:linear-gradient(#f6cc4d,#c8941a);}
+  .medal.m2{background:linear-gradient(#d3d8de,#98a0ab);}
+  .medal.m3{background:linear-gradient(#dc8e50,#a05a24);}
   /* ---------- Quality / polish layer ---------- */
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
   body{-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;}
@@ -612,7 +618,6 @@
     <div id="housePointsSubview" class="hidden">
       <button class="btn btn-outline btn-small house-toggle-back-btn" style="border-color:var(--line);color:var(--graphite);margin-bottom:16px;">← Back</button>
       <div class="card hidden" id="houseChampionBanner" style="padding:18px 22px;margin-bottom:16px;background:#fff7e8;border-color:#e8c468;"></div>
-      <div class="card hidden" id="sportsChampionBanner" style="padding:18px 22px;margin-bottom:16px;"></div>
       <div class="card mono" id="houseProgressBanner" style="padding:14px 22px;margin-bottom:16px;font-size:12px;color:var(--muted);"></div>
       <div class="card" id="houseStandingsCard" style="padding:22px;"></div>
     </div>
@@ -2091,30 +2096,6 @@
   const groupPanelStateRef = { state: {}, render: () => {} };
 
   // ---------- HOUSE POINTS ----------
-  // Individual champions (students, not houses): one block each for
-  // Athletic (Track & Field) and Cultural (individual events), with the
-  // student's house, total points and every event + place behind them.
-  const CHAMP_MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
-  function individualChampionBlock(title, champs, runners) {
-    if (!champs.length && !runners.length) return '';
-    const person = (x, role, bg, fg) => `
-      <div style="flex:1;min-width:230px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;">
-        <div class="pill" style="background:${bg};color:${fg};font-size:12px;padding:6px 12px;display:inline-block;">${role === 'c' ? '🏆' : '🥈'} ${role === 'c' ? title + ' Champion' : 'Runner-up'}</div>
-        <div style="font-family:'Anton',sans-serif;font-size:19px;margin-top:8px;">${escapeHtml(x.name)}</div>
-        <div class="mono" style="font-size:11px;color:var(--muted);margin-bottom:8px;">${x.house ? escapeHtml(x.house) + ' · ' : ''}${x.regNo ? escapeHtml(x.regNo) + ' · ' : ''}<strong style="color:var(--graphite);">${x.points} pts</strong></div>
-        ${x.events.map(ev => `<div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:2px 0;"><span>${CHAMP_MEDAL[ev.place] || ev.place} ${escapeHtml(ev.name)}</span><span class="mono">${ev.points} pts</span></div>`).join('')}
-      </div>`;
-    return `<div class="mono" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:2px 0 8px;">${title} — individual champions</div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
-        ${champs.map(x => person(x, 'c', '#fff2cf', '#8a6a12')).join('')}
-        ${runners.map(x => person(x, 'r', '#eef0f4', 'var(--court-navy)')).join('')}
-      </div>`;
-  }
-  function individualChampionsHtml(data) {
-    return individualChampionBlock('Athletic', data.athleticChampions || [], data.athleticRunnersUp || [])
-         + individualChampionBlock('Cultural', data.culturalChampions || [], data.culturalRunnersUp || []);
-  }
-
   async function loadHouseStandings() {
     const card = document.getElementById('houseStandingsCard');
     const banner = document.getElementById('houseChampionBanner');
@@ -2127,17 +2108,6 @@
       document.getElementById('housePointsSeason').textContent = 'Season ' + data.season;
 
       progress.innerHTML = `🏅 Sports group events: <strong>${data.sportsCompleted}${data.sportsTotal ? ' / ' + data.sportsTotal : ''}</strong> completed &nbsp;·&nbsp; 🎭 Cultural group events: <strong>${data.culturalCompleted}${data.culturalTotal ? ' / ' + data.culturalTotal : ''}</strong> completed`;
-
-      const sportsBanner = document.getElementById('sportsChampionBanner');
-      const champsHtml = individualChampionsHtml(data);
-      if (champsHtml) {
-        sportsBanner.classList.remove('hidden');
-        sportsBanner.style.background = '#eef4ff';
-        sportsBanner.style.borderColor = '#8fb4ea';
-        sportsBanner.innerHTML = champsHtml;
-      } else {
-        sportsBanner.classList.add('hidden');
-      }
 
       if (data.allDone && data.champions.length) {
         banner.classList.remove('hidden');
@@ -2218,7 +2188,9 @@
   }
 
   // ---------- RESULTS (student view) ----------
-  const MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
+  const medalBadge = n => `<span class="medal m${n}">${n}</span>`;
+  const MEDAL = { 1: medalBadge(1), 2: medalBadge(2), 3: medalBadge(3) };
+  const ORDINAL = { 1: '1st', 2: '2nd', 3: '3rd' };
   const UNIT_LABEL = { m: 'm', ft: 'ft', s: 's' };
   function formatMeasurement(p) {
     if (!p.value) return '';
@@ -2500,15 +2472,18 @@
     );
     card.classList.add('hidden');
     toggleBtn.textContent = '🏆 Leaderboard';
-    if (!ranked.length) {
+    // Once this section's individual events are marked completed the
+    // leaderboard is retired — the Champion & Runner-up button takes over.
+    // (Sports completing doesn't affect Cultural, and vice versa.)
+    if (!ranked.length || champsUnlocked) {
       toggleBtn.classList.add('hidden');
       card.innerHTML = '';
-      return;
+      if (!ranked.length) { renderChampionCard([], section, false); return; }
     }
-    toggleBtn.classList.remove('hidden');
+    if (!champsUnlocked) toggleBtn.classList.remove('hidden');
     // Card itself stays collapsed until the Leaderboard button is clicked —
     // just build the HTML now so it's ready the instant the person opens it.
-    const medalStr = e => `${e.gold ? '🥇' + e.gold + ' ' : ''}${e.silver ? '🥈' + e.silver + ' ' : ''}${e.bronze ? '🥉' + e.bronze : ''}`.trim();
+    const medalStr = e => `${e.gold ? medalBadge(1) + e.gold + ' ' : ''}${e.silver ? medalBadge(2) + e.silver + ' ' : ''}${e.bronze ? medalBadge(3) + e.bronze : ''}`.trim();
 
     // Group people by identical points (a "tie group"), in descending order,
     // and assign standard competition ranking (ties share a rank; the next
@@ -2535,7 +2510,7 @@
 
     const podiumHtml = podium.length ? `<div class="lb-podium">${podium.map((e) => `
       <div class="lb-podium-slot p${e.rank}">
-        <div class="lb-podium-medal">${['🥇', '🥈', '🥉'][e.rank - 1]}</div>
+        <div class="lb-podium-medal">${medalBadge(e.rank)}</div>
         <div class="lb-podium-name">${escapeHtml(e.name)}</div>
         ${e.regNo ? `<div class="lb-podium-regno">${escapeHtml(e.regNo)}</div>` : ''}
         ${e.classCourse ? `<div class="lb-podium-regno">${escapeHtml(e.classCourse)}</div>` : ''}
@@ -2550,7 +2525,7 @@
         <div class="lb-pts">${e.pts} pts</div>
       </div>`).join('');
 
-    card.innerHTML = `
+    if (!champsUnlocked) card.innerHTML = `
       <div class="lb-title">🏆 Leaderboard</div>
       <div class="lb-subtitle">${section === 'CULTURAL' ? 'ALL CULTURAL EVENTS' : 'TRACK &amp; FIELD ONLY'} · 1ST = 5 PTS · 2ND = 3 PTS · 3RD = 1 PT</div>
       ${podiumHtml}
@@ -2588,7 +2563,7 @@
     const personBlock = (e, label, bg, fg) => `
       <div style="margin-bottom:18px;">
         <div class="pill" style="background:${bg};color:${fg};font-size:13px;padding:8px 14px;display:inline-block;margin-bottom:8px;">
-          ${label === 'Champion' ? '🏆' : '🥈'} ${label} — ${escapeHtml(e.name)}${e.regNo ? ` <span class="mono" style="font-size:11px;opacity:.75;">${escapeHtml(e.regNo)}</span>` : ''}
+          ${label === 'Champion' ? medalBadge(1) : medalBadge(2)} ${label} — ${escapeHtml(e.name)}${e.regNo ? ` <span class="mono" style="font-size:11px;opacity:.75;">${escapeHtml(e.regNo)}</span>` : ''}
         </div>
         <div class="mono" style="font-size:12px;color:var(--muted);margin-bottom:6px;">${e.pts} total pts</div>
         <div style="display:flex;flex-direction:column;gap:4px;">
@@ -3696,7 +3671,7 @@
       const championLine = data.allDone && data.champions.length
         ? `<div style="font-family:'Anton',sans-serif;font-size:16px;color:var(--court-navy);margin-bottom:8px;">🏆 Champion${data.champions.length > 1 ? 's' : ''}: ${data.champions.map(escapeHtml).join(' & ')}</div>`
         : '';
-      const sportsChampLine = individualChampionsHtml(data);
+      const sportsChampLine = '';
       box.innerHTML = championLine + sportsChampLine + `
         <table>
           <thead><tr><th>House</th><th>Sports</th><th>Cultural</th><th>Total</th></tr></thead>
@@ -4330,7 +4305,7 @@
         if (String(r.category).toUpperCase() === 'GROUP' && r.match) {
           line = `${r.match.teamA || '?'} vs ${r.match.teamB || '?'}${r.match.winner ? ' — 🏆 ' + r.match.winner : ''}`;
         } else {
-          line = r.positions.map(p => `${MEDAL[p.place] || p.place} ${p.name}${p.regNo ? ' (' + p.regNo + ')' : ''}${p.value ? ' — ' + p.value + (UNIT_LABEL[p.unit] || p.unit || '' ? ' ' + (UNIT_LABEL[p.unit] || p.unit) : '') : ''}`).join(' · ') || 'no positions set';
+          line = r.positions.map(p => `${ORDINAL[p.place] || p.place} ${p.name}${p.regNo ? ' (' + p.regNo + ')' : ''}${p.value ? ' — ' + p.value + (UNIT_LABEL[p.unit] || p.unit || '' ? ' ' + (UNIT_LABEL[p.unit] || p.unit) : '') : ''}`).join(' · ') || 'no positions set';
         }
         return `<div style="padding:8px 0;border-bottom:1px solid var(--line);color:var(--graphite);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
           <div><strong>${escapeHtml(r.name)}</strong> — ${escapeHtml(line)}</div>
